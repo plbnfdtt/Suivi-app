@@ -319,6 +319,23 @@
     background: rgba(196,85,46,0.1); border-radius: 6px; padding: 12px 16px; margin-top: 16px;
     font-size: 12px; color: var(--accent); line-height: 1.6;
   }
+
+  /* ==================== COURSE TAB ==================== */
+  .run-form { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .run-form .full { grid-column: 1 / -1; }
+  .run-form label { font-size: 10px; color: var(--muted); font-weight: 600; display: block; margin-bottom: 3px; text-transform: uppercase; letter-spacing: 0.6px; }
+  .run-form .bw-input { width: 100%; min-width: 0; }
+  .run-form select.bw-input { appearance: none; -webkit-appearance: none; }
+  .run-item { background: var(--surface); border-radius: 7px; padding: 12px 14px; margin-bottom: 8px; display: flex; align-items: center; gap: 12px; }
+  .run-item .r-ic { font-size: 22px; }
+  .run-item .r-main { flex: 1; min-width: 0; }
+  .run-item .r-title { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .run-item .r-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .run-item .r-pace { font-family: var(--font-display); font-size: 15px; font-weight: 800; color: var(--accent); text-align: right; }
+  .run-item .r-pace small { display: block; font-family: var(--font-body); font-size: 10px; color: var(--muted); font-weight: 500; }
+  .run-item .r-del { background: none; border: none; color: var(--muted); font-size: 16px; cursor: pointer; padding: 4px 2px 4px 6px; }
+  .import-msg { font-size: 12px; color: var(--green); margin-top: 10px; line-height: 1.5; }
+  .import-msg.err { color: var(--red); }
 </style>
 </head>
 <body>
@@ -326,6 +343,7 @@
   <div id="gtgPanel"></div>
   <div id="muscuPanel" style="display:none;"></div>
   <div id="progressionPanel" style="display:none;"></div>
+  <div id="coursePanel" style="display:none;"></div>
   <div id="planningPanel" style="display:none;"></div>
 </div>
 
@@ -338,6 +356,9 @@
   </button>
   <button class="tab-btn" id="tabProgression">
     <span class="ic">📈</span><span class="lbl">Progrès</span>
+  </button>
+  <button class="tab-btn" id="tabCourse">
+    <span class="ic">🏃</span><span class="lbl">Course</span>
   </button>
   <button class="tab-btn" id="tabPlanning">
     <span class="ic">🗓️</span><span class="lbl">Planning</span>
@@ -382,7 +403,9 @@
     document.getElementById("gtgPanel").style.display = tab === "gtg" ? "block" : "none";
     document.getElementById("muscuPanel").style.display = tab === "muscu" ? "block" : "none";
     document.getElementById("progressionPanel").style.display = tab === "progression" ? "block" : "none";
+    document.getElementById("coursePanel").style.display = tab === "course" ? "block" : "none";
     document.getElementById("planningPanel").style.display = tab === "planning" ? "block" : "none";
+    document.getElementById("tabCourse").classList.toggle("active", tab === "course");
     document.getElementById("tabGtg").classList.toggle("active", tab === "gtg");
     document.getElementById("tabMuscu").classList.toggle("active", tab === "muscu");
     document.getElementById("tabProgression").classList.toggle("active", tab === "progression");
@@ -390,11 +413,13 @@
     if (tab === "gtg") renderGtg();
     else if (tab === "muscu") renderMuscu();
     else if (tab === "progression") renderProgression();
+    else if (tab === "course") renderCourse();
     else renderPlanning();
   }
   document.getElementById("tabGtg").onclick = function(){ switchTab("gtg"); };
   document.getElementById("tabMuscu").onclick = function(){ switchTab("muscu"); };
   document.getElementById("tabProgression").onclick = function(){ switchTab("progression"); };
+  document.getElementById("tabCourse").onclick = function(){ switchTab("course"); };
   document.getElementById("tabPlanning").onclick = function(){ switchTab("planning"); };
 
 
@@ -599,7 +624,8 @@
         "strength-active-v1": loadJSON("strength-active-v1", null),
         "strength-history-v1": loadJSON("strength-history-v1", []),
         "bodyweight-log-v1": loadJSON("bodyweight-log-v1", []),
-        "maxtest-log-v1": loadJSON("maxtest-log-v1", { pushups: [], pullups: [] })
+        "maxtest-log-v1": loadJSON("maxtest-log-v1", { pushups: [], pullups: [] }),
+        "runlog-v1": loadJSON("runlog-v1", [])
       };
       var blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
       var url = URL.createObjectURL(blob);
@@ -628,6 +654,7 @@
             if (data["strength-history-v1"]) saveJSON("strength-history-v1", data["strength-history-v1"]);
             if (data["bodyweight-log-v1"]) saveJSON("bodyweight-log-v1", data["bodyweight-log-v1"]);
             if (data["maxtest-log-v1"]) saveJSON("maxtest-log-v1", data["maxtest-log-v1"]);
+            if (data["runlog-v1"]) saveJSON("runlog-v1", data["runlog-v1"]);
             saveJSON("strength-active-v1", data["strength-active-v1"] || null);
             alert("Sauvegarde restaurée ✓");
             renderGtg();
@@ -1148,6 +1175,363 @@
         renderProgression();
       };
     });
+  }
+
+  /* ================= COURSE MODULE ================= */
+  var RUN_KEY = "runlog-v1";
+  var RUN_TYPES = {
+    run:   { label: "Running", icon: "🏃" },
+    hyrox: { label: "Hyrox", icon: "🔥" }
+  };
+  var courseFilter = "all"; // all | run | hyrox
+  var courseMsg = null;     // { text, err }
+
+  function esc(str) {
+    return String(str == null ? "" : str).replace(/[&<>"']/g, function(c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function getRuns() { return loadJSON(RUN_KEY, []); }
+  function saveRuns(arr) {
+    arr.sort(function(a,b){ return a.date < b.date ? 1 : (a.date > b.date ? -1 : 0); });
+    saveJSON(RUN_KEY, arr);
+  }
+  function fmtDur(sec) {
+    sec = Math.round(sec);
+    var h = Math.floor(sec/3600), m = Math.floor((sec%3600)/60), s = sec%60;
+    return h > 0 ? (h + ":" + pad(m) + ":" + pad(s)) : (m + ":" + pad(s));
+  }
+  function fmtPace(secPerKm) {
+    if (!secPerKm || !isFinite(secPerKm)) return "–";
+    var t = Math.round(secPerKm);
+    return Math.floor(t/60) + ":" + pad(t%60) + "/km";
+  }
+  function parseDur(str) {
+    // "h:mm:ss", "mm:ss", "mm:ss.f" or plain minutes ("32")
+    if (str == null) return 0;
+    str = String(str).trim().replace(",", ".");
+    if (!str) return 0;
+    var parts = str.split(":");
+    if (parts.length === 1) { var mn = parseFloat(parts[0]); return mn > 0 ? Math.round(mn*60) : 0; }
+    var nums = parts.map(parseFloat);
+    if (nums.some(function(n){ return isNaN(n); })) return 0;
+    if (nums.length === 2) return Math.round(nums[0]*60 + nums[1]);
+    if (nums.length === 3) return Math.round(nums[0]*3600 + nums[1]*60 + nums[2]);
+    return 0;
+  }
+  function parseNum(str) {
+    if (str == null) return 0;
+    var v = parseFloat(String(str).replace(/\s/g, "").replace(",", "."));
+    return isNaN(v) ? 0 : v;
+  }
+  function runPace(r) { return r.distance > 0 && r.duration > 0 ? r.duration / r.distance : 0; }
+  function runId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function isoWeekStart(dateKey) {
+    var p = dateKey.split("-").map(Number);
+    var d = new Date(p[0], p[1]-1, p[2]);
+    var dow = (d.getDay() + 6) % 7; // lundi = 0
+    d.setDate(d.getDate() - dow);
+    return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate());
+  }
+  function addRun(rec) {
+    var arr = getRuns();
+    var dup = arr.some(function(x) {
+      return x.date === rec.date && x.type === rec.type && Math.abs(x.duration - rec.duration) < 2 && Math.abs((x.distance||0) - (rec.distance||0)) < 0.02;
+    });
+    if (dup) return false;
+    rec.id = runId();
+    arr.push(rec);
+    saveRuns(arr);
+    return true;
+  }
+
+  /* ---- Garmin import: CSV (Garmin Connect > Activités > Exporter) & TCX ---- */
+  function parseCSV(text) {
+    text = text.replace(/^﻿/, "");
+    var firstLine = text.split(/\r?\n/)[0] || "";
+    var delim = (firstLine.split(";").length > firstLine.split(",").length) ? ";" : ",";
+    var rows = [], row = [], cur = "", inQ = false;
+    for (var i = 0; i < text.length; i++) {
+      var c = text[i];
+      if (inQ) {
+        if (c === '"') { if (text[i+1] === '"') { cur += '"'; i++; } else inQ = false; }
+        else cur += c;
+      } else if (c === '"') inQ = true;
+      else if (c === delim) { row.push(cur); cur = ""; }
+      else if (c === "\n") { row.push(cur); rows.push(row); row = []; cur = ""; }
+      else if (c !== "\r") cur += c;
+    }
+    if (cur.length || row.length) { row.push(cur); rows.push(row); }
+    return rows.filter(function(r){ return r.length > 1 || (r[0] && r[0].trim()); });
+  }
+  function findCol(headers, names) {
+    for (var i = 0; i < headers.length; i++) {
+      var h = headers[i].trim().toLowerCase();
+      for (var j = 0; j < names.length; j++) if (h === names[j]) return i;
+    }
+    return -1;
+  }
+  function parseGarminDate(str) {
+    str = String(str || "").trim();
+    var m = str.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (m) return m[1] + "-" + m[2] + "-" + m[3];
+    m = str.match(/^(\d{1,2})[\/.](\d{1,2})[\/.](\d{4})/);
+    if (m) return m[3] + "-" + pad(+m[2]) + "-" + pad(+m[1]);
+    return null;
+  }
+  function classifyActivity(type, title) {
+    var t = (type || "").toLowerCase(), ti = (title || "").toLowerCase();
+    if (ti.indexOf("hyrox") >= 0 || t.indexOf("hyrox") >= 0) return "hyrox";
+    if (/run|course|trail|tapis|treadmill|piste|track|jogging/.test(t)) return "run";
+    return null;
+  }
+  function importGarminCSV(text) {
+    var rows = parseCSV(text);
+    if (rows.length < 2) return { added: 0, dup: 0, skipped: 0, error: "Fichier vide ou illisible." };
+    var h = rows[0];
+    var cType = findCol(h, ["activity type", "type d'activité", "type d’activité", "type d'activite"]);
+    var cDate = findCol(h, ["date"]);
+    var cTitle = findCol(h, ["title", "titre"]);
+    var cDist = findCol(h, ["distance"]);
+    var cTime = findCol(h, ["time", "durée", "duree", "temps", "elapsed time", "temps écoulé"]);
+    var cHr = findCol(h, ["avg hr", "fc moyenne", "fréq. card. moyenne", "fréquence cardiaque moyenne", "avg heart rate"]);
+    if (cDate < 0 || cTime < 0) return { added: 0, dup: 0, skipped: 0, error: "Colonnes « Date » et « Durée/Time » introuvables — est-ce bien l'export CSV de Garmin Connect ?" };
+    var added = 0, dup = 0, skipped = 0;
+    for (var i = 1; i < rows.length; i++) {
+      var r = rows[i];
+      var date = parseGarminDate(r[cDate]);
+      var type = classifyActivity(cType >= 0 ? r[cType] : "", cTitle >= 0 ? r[cTitle] : "");
+      var dur = parseDur(r[cTime]);
+      if (!date || !type || !dur) { skipped++; continue; }
+      var rec = {
+        date: date, type: type, duration: dur,
+        distance: cDist >= 0 ? parseNum(r[cDist]) : 0,
+        hr: cHr >= 0 ? Math.round(parseNum(r[cHr])) : 0,
+        title: cTitle >= 0 ? String(r[cTitle]).slice(0, 80) : "", notes: "", source: "garmin"
+      };
+      if (addRun(rec)) added++; else dup++;
+    }
+    return { added: added, dup: dup, skipped: skipped };
+  }
+  function importGarminTCX(text) {
+    var doc = new DOMParser().parseFromString(text, "application/xml");
+    if (doc.getElementsByTagName("parsererror").length) return { added: 0, dup: 0, skipped: 0, error: "Fichier TCX invalide." };
+    var acts = doc.getElementsByTagName("Activity");
+    var added = 0, dup = 0, skipped = 0;
+    for (var i = 0; i < acts.length; i++) {
+      var a = acts[i];
+      var sport = (a.getAttribute("Sport") || "").toLowerCase();
+      var idEl = a.getElementsByTagName("Id")[0];
+      var date = idEl ? parseGarminDate(idEl.textContent) : null;
+      var laps = a.getElementsByTagName("Lap");
+      var dist = 0, dur = 0, hrSum = 0, hrW = 0;
+      for (var j = 0; j < laps.length; j++) {
+        var lt = laps[j].getElementsByTagName("TotalTimeSeconds")[0];
+        var ld = laps[j].getElementsByTagName("DistanceMeters")[0];
+        var lh = laps[j].getElementsByTagName("AverageHeartRateBpm")[0];
+        var t = lt ? parseFloat(lt.textContent) : 0;
+        dur += t; dist += ld ? parseFloat(ld.textContent) : 0;
+        if (lh) { var hv = parseFloat(lh.getElementsByTagName("Value")[0].textContent); if (hv) { hrSum += hv * t; hrW += t; } }
+      }
+      if (!date || !dur || sport.indexOf("run") < 0) { skipped++; continue; }
+      var rec = { date: date, type: "run", duration: Math.round(dur), distance: Math.round(dist/10)/100,
+        hr: hrW ? Math.round(hrSum/hrW) : 0, title: "", notes: "", source: "garmin" };
+      if (addRun(rec)) added++; else dup++;
+    }
+    return { added: added, dup: dup, skipped: skipped };
+  }
+
+  function courseStats(runs) {
+    var tk = todayKey();
+    var wk = isoWeekStart(tk);
+    var month = tk.slice(0, 7);
+    var out = { weekKm: 0, weekN: 0, monthKm: 0, monthN: 0, weeks: [] };
+    var byWeek = {};
+    runs.forEach(function(r) {
+      var w = isoWeekStart(r.date);
+      byWeek[w] = (byWeek[w] || 0) + (r.distance || 0);
+      if (w === wk) { out.weekKm += r.distance || 0; out.weekN++; }
+      if (r.date.slice(0, 7) === month) { out.monthKm += r.distance || 0; out.monthN++; }
+    });
+    var p = wk.split("-").map(Number);
+    for (var i = 7; i >= 0; i--) {
+      var d = new Date(p[0], p[1]-1, p[2] - 7*i);
+      var key = d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate());
+      out.weeks.push({ key: key, km: byWeek[key] || 0 });
+    }
+    return out;
+  }
+
+  function bestPaceFor(runs, minKm) {
+    var best = null;
+    runs.forEach(function(r) {
+      if (r.type !== "run" || r.distance < minKm) return;
+      var p = runPace(r);
+      if (p && (!best || p < best.pace)) best = { pace: p, run: r };
+    });
+    return best;
+  }
+
+  function renderCourse() {
+    var all = getRuns();
+    var runsOnly = all.filter(function(r){ return r.type === "run"; });
+    var hyroxOnly = all.filter(function(r){ return r.type === "hyrox"; });
+    var st = courseStats(all.filter(function(r){ return r.distance > 0; }));
+    var html = '';
+    html += '<div class="page-header"><div class="eyebrow">Endurance</div><h1>Course</h1><div class="sub">Running &amp; Hyrox — import Garmin</div></div>';
+    html += '<div class="wrap">';
+
+    // Stats
+    html += '<div class="volume-row">';
+    html += '<div class="volume-card" style="background:rgba(196,85,46,0.12);"><div class="label">Cette semaine</div><div class="num" style="color:var(--accent);">' + (Math.round(st.weekKm*10)/10) + '<span style="font-size:12px;color:var(--muted);"> km</span></div><div class="per">' + st.weekN + ' séance' + (st.weekN>1?'s':'') + '</div></div>';
+    html += '<div class="volume-card" style="background:rgba(139,61,34,0.14);"><div class="label">Ce mois</div><div class="num" style="color:var(--accent-deep);">' + (Math.round(st.monthKm*10)/10) + '<span style="font-size:12px;color:var(--muted);"> km</span></div><div class="per">' + st.monthN + ' séance' + (st.monthN>1?'s':'') + '</div></div>';
+    html += '</div>';
+
+    // Weekly km bars
+    html += '<div class="section-label">Volume — 8 dernières semaines</div>';
+    var maxKm = Math.max.apply(null, st.weeks.map(function(w){ return w.km; }).concat([1]));
+    html += '<div class="card"><div class="week-bars">';
+    st.weeks.forEach(function(w, i) {
+      var cur = i === st.weeks.length - 1;
+      var hgt = Math.max(4, (w.km / maxKm) * 100);
+      html += '<div class="week-day"><div class="n' + (cur?' today':'') + '">' + (w.km ? Math.round(w.km) : '') + '</div><div class="week-bar' + (w.km ? (cur?' full':' some') : '') + '" style="height:' + hgt + '%;"></div><div class="lbl' + (cur?' today':'') + '">' + fmtDate(w.key).replace(/\.$/, "").split(" ")[0] + '</div></div>';
+    });
+    html += '</div><div style="font-size:10px;color:var(--muted);text-align:center;margin-top:6px;">km · jour du lundi de chaque semaine</div></div>';
+
+    // Records
+    var b5 = bestPaceFor(all, 5), b10 = bestPaceFor(all, 10), b3 = bestPaceFor(all, 3);
+    var bestHyrox = hyroxOnly.length ? hyroxOnly.reduce(function(a,b){ return b.duration < a.duration ? b : a; }) : null;
+    if (b3 || b5 || b10 || bestHyrox) {
+      html += '<div class="section-label">Records</div><div class="pr-badge-row">';
+      if (b3) html += '<div class="pr-badge"><div class="p-name">Allure ≥ 3 km</div><div class="p-val">' + fmtPace(b3.pace) + '</div></div>';
+      if (b5) html += '<div class="pr-badge"><div class="p-name">Allure ≥ 5 km</div><div class="p-val">' + fmtPace(b5.pace) + '</div></div>';
+      if (b10) html += '<div class="pr-badge"><div class="p-name">Allure ≥ 10 km</div><div class="p-val">' + fmtPace(b10.pace) + '</div></div>';
+      if (bestHyrox) html += '<div class="pr-badge"><div class="p-name">Hyrox — meilleur temps</div><div class="p-val">' + fmtDur(bestHyrox.duration) + '</div></div>';
+      html += '</div>';
+    }
+
+    // Charts
+    var chrono = runsOnly.filter(function(r){ return runPace(r) > 0; }).slice().reverse();
+    html += '<div class="section-label">Vitesse moyenne — running</div>';
+    html += '<div class="card">';
+    if (chrono.length) {
+      var last = chrono[chrono.length-1];
+      html += '<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;"><div style="font-size:13px;font-weight:700;">Dernière sortie</div><div style="font-family:var(--font-display);font-size:15px;font-weight:800;color:var(--accent);">' + fmtPace(runPace(last)) + '</div></div>';
+    }
+    html += renderLineChart(chrono.slice(-20).map(function(r){ return { y: Math.round(3600/runPace(r)*100)/100, xLabel: fmtDate(r.date) }; }), { color: "var(--accent)", height: 80 });
+    html += '<div style="font-size:10px;color:var(--muted);margin-top:6px;">Courbe en km/h — plus haut = plus rapide (20 dernières sorties).</div>';
+    html += '</div>';
+
+    if (hyroxOnly.length) {
+      var hch = hyroxOnly.slice().reverse();
+      html += '<div class="section-label">Hyrox — temps total</div><div class="card">';
+      html += renderLineChart(hch.slice(-20).map(function(r){ return { y: Math.round(r.duration/60*10)/10, xLabel: fmtDate(r.date) }; }), { color: "var(--accent-deep)", height: 80 });
+      html += '<div style="font-size:10px;color:var(--muted);margin-top:6px;">Minutes — plus bas = plus rapide.</div></div>';
+    }
+
+    // Add form
+    var tk = todayKey();
+    html += '<div class="section-label">Ajouter une séance</div><div class="card">';
+    html += '<div class="segmented" style="margin-bottom:0;" id="runTypeSeg"><button data-rtype="run" class="active">🏃 Running</button><button data-rtype="hyrox">🔥 Hyrox</button></div>';
+    html += '<div class="run-form">';
+    html += '<div><label>Date</label><input type="date" class="bw-input" id="runDate" value="' + tk + '"></div>';
+    html += '<div><label>Durée (h:mm:ss)</label><input type="text" inputmode="numeric" class="bw-input" id="runDur" placeholder="45:30"></div>';
+    html += '<div><label>Distance (km)</label><input type="number" step="0.01" inputmode="decimal" class="bw-input" id="runDist" placeholder="8.5"></div>';
+    html += '<div><label>FC moyenne</label><input type="number" inputmode="numeric" class="bw-input" id="runHr" placeholder="150"></div>';
+    html += '<div class="full"><label>Titre / notes</label><input type="text" class="bw-input" id="runTitle" maxlength="80" placeholder="Fractionné 10×400, Hyrox simulation…"></div>';
+    html += '<div class="full"><button class="btn-primary" id="runSaveBtn">Enregistrer la séance</button></div>';
+    html += '</div></div>';
+
+    // Garmin import
+    html += '<div class="section-label">Import Garmin</div><div class="card">';
+    html += '<div style="font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:12px;">Sur <b>connect.garmin.com</b> → Activités → filtre « Course à pied » / « Cardio » → <b>Exporter le CSV</b>. Tu peux aussi importer un fichier <b>.tcx</b> d\'une activité. Les doublons sont ignorés et les titres contenant « Hyrox » sont classés en Hyrox.</div>';
+    html += '<button class="btn-secondary" id="garminImportBtn" style="width:100%;">⬆ Importer un export Garmin (CSV / TCX)</button>';
+    html += '<input type="file" id="garminFile" accept=".csv,.tcx,text/csv,application/xml,text/xml" multiple style="display:none;">';
+    if (courseMsg) html += '<div class="import-msg' + (courseMsg.err ? ' err' : '') + '">' + esc(courseMsg.text) + '</div>';
+    html += '</div>';
+
+    // History
+    html += '<div class="section-label">Historique</div>';
+    html += '<div class="segmented"><button data-cfilter="all" class="' + (courseFilter==="all"?"active":"") + '">Tout</button><button data-cfilter="run" class="' + (courseFilter==="run"?"active":"") + '">Running</button><button data-cfilter="hyrox" class="' + (courseFilter==="hyrox"?"active":"") + '">Hyrox</button></div>';
+    var shown = all.filter(function(r){ return courseFilter === "all" || r.type === courseFilter; });
+    if (!shown.length) {
+      html += '<div class="empty-state"><div class="e-icon">🏃</div>Aucune séance pour l\'instant.<br>Ajoute-en une ou importe ton export Garmin.</div>';
+    } else {
+      shown.slice(0, 60).forEach(function(r) {
+        var t = RUN_TYPES[r.type] || RUN_TYPES.run;
+        var pace = runPace(r);
+        var meta = fmtDate(r.date) + ' · ' + fmtDur(r.duration) + (r.distance ? ' · ' + (Math.round(r.distance*100)/100) + ' km' : '') + (r.hr ? ' · ' + r.hr + ' bpm' : '') + (r.source === "garmin" ? ' · ⌚' : '');
+        html += '<div class="run-item"><div class="r-ic">' + t.icon + '</div><div class="r-main"><div class="r-title">' + esc(r.title || t.label) + '</div><div class="r-meta">' + meta + '</div></div>';
+        html += '<div class="r-pace">' + (pace ? fmtPace(pace).replace("/km","") + '<small>/km</small>' : '') + '</div>';
+        html += '<button class="r-del" data-del-run="' + esc(r.id) + '" aria-label="Supprimer">✕</button></div>';
+      });
+      if (shown.length > 60) html += '<div class="footer-note">' + (shown.length - 60) + ' séances plus anciennes masquées (conservées dans la sauvegarde).</div>';
+    }
+
+    html += '<div class="footer-note">🔒 100% local — rien n\'est envoyé à Garmin ni ailleurs.<br>Pense à exporter une sauvegarde depuis l\'onglet GTG.</div>';
+    html += '</div>';
+    document.getElementById("coursePanel").innerHTML = html;
+    bindCourseEvents();
+  }
+
+  function bindCourseEvents() {
+    var rtype = "run";
+    document.querySelectorAll("[data-rtype]").forEach(function(b) {
+      b.onclick = function() {
+        rtype = b.getAttribute("data-rtype");
+        document.querySelectorAll("[data-rtype]").forEach(function(x){ x.classList.toggle("active", x === b); });
+      };
+    });
+    document.querySelectorAll("[data-cfilter]").forEach(function(b) {
+      b.onclick = function() { courseFilter = b.getAttribute("data-cfilter"); renderCourse(); };
+    });
+    var save = document.getElementById("runSaveBtn");
+    if (save) save.onclick = function() {
+      var date = document.getElementById("runDate").value;
+      var dur = parseDur(document.getElementById("runDur").value);
+      var dist = parseNum(document.getElementById("runDist").value);
+      var hr = Math.round(parseNum(document.getElementById("runHr").value));
+      var title = document.getElementById("runTitle").value.trim();
+      if (!date || !dur) { alert("Renseigne au moins la date et la durée (ex. 45:30)."); return; }
+      var ok = addRun({ date: date, type: rtype, duration: dur, distance: dist, hr: hr, title: title, notes: "", source: "manual" });
+      courseMsg = ok ? { text: "Séance enregistrée ✓" } : { text: "Séance identique déjà présente — ignorée.", err: true };
+      renderCourse();
+    };
+    document.querySelectorAll("[data-del-run]").forEach(function(b) {
+      b.onclick = function() {
+        if (!confirm("Supprimer cette séance ?")) return;
+        var id = b.getAttribute("data-del-run");
+        saveRuns(getRuns().filter(function(r){ return r.id !== id; }));
+        renderCourse();
+      };
+    });
+    var ib = document.getElementById("garminImportBtn"), fi = document.getElementById("garminFile");
+    if (ib && fi) {
+      ib.onclick = function() { fi.click(); };
+      fi.onchange = function() {
+        var files = Array.prototype.slice.call(fi.files || []);
+        if (!files.length) return;
+        var total = { added: 0, dup: 0, skipped: 0 }, errs = [], pending = files.length;
+        files.forEach(function(f) {
+          var reader = new FileReader();
+          reader.onload = function(e) {
+            var txt = String(e.target.result || "");
+            var res;
+            try { res = /\.tcx$/i.test(f.name) || /^\s*<\?xml|^\s*<Training/i.test(txt) ? importGarminTCX(txt) : importGarminCSV(txt); }
+            catch (err) { res = { added: 0, dup: 0, skipped: 0, error: "Lecture impossible." }; }
+            total.added += res.added; total.dup += res.dup; total.skipped += res.skipped;
+            if (res.error) errs.push(f.name + " : " + res.error);
+            if (--pending === 0) {
+              if (errs.length && !total.added) courseMsg = { text: errs.join(" "), err: true };
+              else courseMsg = { text: total.added + " séance(s) importée(s)" + (total.dup ? " · " + total.dup + " doublon(s) ignoré(s)" : "") + (total.skipped ? " · " + total.skipped + " activité(s) non course/hyrox ignorée(s)" : "") };
+              renderCourse();
+            }
+          };
+          reader.onerror = function() { errs.push(f.name + " : lecture impossible."); if (--pending === 0) { courseMsg = { text: errs.join(" "), err: true }; renderCourse(); } };
+          reader.readAsText(f);
+        });
+      };
+    }
   }
 
   /* ================= PLANNING MODULE ================= */
