@@ -297,6 +297,55 @@
   .logic-card .l-icon { font-size: 20px; flex-shrink: 0; }
   .logic-card .l-title { font-size: 13px; font-weight: 700; color: var(--frost2); margin-bottom: 4px; }
   .logic-card .l-text { font-size: 12px; color: var(--muted); line-height: 1.6; }
+  /* ---- Journal de la semaine ---- */
+  .wk-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .wk-nav button { background: var(--surface); border: none; border-radius: 6px; width: 40px; height: 36px; color: var(--text-dim); font-size: 18px; cursor: pointer; }
+  .wk-nav .wk-title { font-family: var(--font-display); font-size: 14px; font-weight: 700; }
+  .wk-totals { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
+  .wk-total { background: var(--surface); border-radius: 7px; padding: 10px 4px; text-align: center; }
+  .wk-total .v { font-family: var(--font-display); font-size: 17px; font-weight: 800; color: var(--text); }
+  .wk-total .l { font-size: 9px; font-weight: 700; color: var(--muted); letter-spacing: 0.6px; text-transform: uppercase; margin-top: 2px; }
+  .jr-day { background: var(--surface); border-radius: 7px; padding: 12px 14px; margin-bottom: 8px; border-left: 3px solid transparent; }
+  .jr-day.done { border-left-color: var(--green); }
+  .jr-day.today { background: linear-gradient(135deg, rgba(196,85,46,0.12), rgba(139,61,34,0.08)); }
+  .jr-head { display: flex; align-items: baseline; gap: 8px; }
+  .jr-name { font-size: 13px; font-weight: 800; letter-spacing: 0.3px; }
+  .jr-date { font-size: 11px; color: var(--muted); }
+  .jr-add { margin-left: auto; background: var(--surface2); border: none; border-radius: 5px; width: 30px; height: 26px; color: var(--accent); font-size: 16px; font-weight: 700; cursor: pointer; }
+  .jr-plan { font-size: 11.5px; color: var(--muted); margin-top: 3px; line-height: 1.45; }
+  .jr-entry { display: flex; gap: 8px; align-items: flex-start; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+  .jr-entry .e-main { flex: 1; min-width: 0; }
+  .jr-entry .e-title { font-size: 12.5px; font-weight: 700; color: var(--text); }
+  .jr-entry .e-meta { font-size: 12px; color: var(--text-dim); margin-top: 2px; line-height: 1.5; }
+  .jr-entry .e-note { font-size: 11.5px; color: var(--muted); margin-top: 2px; line-height: 1.45; }
+  .jr-entry .e-del { background: none; border: none; color: var(--muted); font-size: 16px; cursor: pointer; padding: 0 2px; }
+  .jr-valid { font-size: 11.5px; color: var(--green); font-weight: 600; margin-top: 6px; }
+  .jr-form { background: var(--surface); border-radius: 8px; padding: 16px; margin-bottom: 12px; border: 1px solid var(--border-strong); }
+  .jr-form .f-title { font-family: var(--font-display); font-size: 15px; font-weight: 700; margin-bottom: 12px; }
+  .jr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .jr-field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; min-width: 0; }
+  .jr-field label { font-size: 10px; font-weight: 700; color: var(--muted); letter-spacing: 0.8px; text-transform: uppercase; }
+  .jr-field input, .jr-field select {
+    width: 100%; min-width: 0; background: var(--surface2); border: none; border-radius: 6px; padding: 11px 12px;
+    font-family: var(--font-body); font-size: 16px; color: var(--text);
+    -webkit-user-select: text; user-select: text; -webkit-appearance: none; appearance: none;
+  }
+  .jr-field input::placeholder { color: var(--muted); }
+  .jr-actions { display: flex; gap: 8px; margin-top: 6px; }
+  .jr-actions .btn-primary { flex: 2; padding: 13px; font-size: 14px; }
+  .jr-actions .btn-secondary { flex: 1; }
+  .pp-day { background: var(--surface); border-radius: 7px; padding: 12px 14px; margin-bottom: 8px; border-left: 3px solid var(--border-strong); }
+  .pp-day.key { border-left-color: var(--accent); }
+  .pp-day.today { background: linear-gradient(135deg, rgba(196,85,46,0.14), rgba(139,61,34,0.08)); }
+  .pp-day.past { opacity: 0.5; }
+  .pp-day.race { border-left-color: var(--accent); background: rgba(196,85,46,0.12); }
+  .pp-head { display: flex; align-items: baseline; gap: 8px; }
+  .pp-name { font-size: 13px; font-weight: 800; min-width: 46px; }
+  .pp-title { font-size: 13px; font-weight: 700; color: var(--text); flex: 1; }
+  .pp-badge { font-size: 9px; font-weight: 800; letter-spacing: 0.5px; background: var(--accent); color: #17140F; padding: 2px 7px; border-radius: 3px; }
+  .pp-rule { display: flex; gap: 10px; padding: 8px 0; border-top: 1px solid var(--border); font-size: 12px; color: var(--text-dim); line-height: 1.5; }
+  .pp-rule:first-child { border-top: none; }
+  .pp-rule b { color: var(--accent); font-family: var(--font-display); }
   .plan-note {
     background: rgba(201,154,61,0.1); border-radius: 6px; padding: 12px 16px; margin-top: 8px;
     font-size: 12px; color: var(--yellow); line-height: 1.6;
@@ -599,8 +648,10 @@
         "strength-active-v1": loadJSON("strength-active-v1", null),
         "strength-history-v1": loadJSON("strength-history-v1", []),
         "bodyweight-log-v1": loadJSON("bodyweight-log-v1", []),
-        "maxtest-log-v1": loadJSON("maxtest-log-v1", { pushups: [], pullups: [] })
+        "maxtest-log-v1": loadJSON("maxtest-log-v1", { pushups: [], pullups: [] }),
+        "session-log-v1": loadJSON("session-log-v1", [])
       };
+      saveJSON("last-export-v1", todayKey());
       var blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
       var url = URL.createObjectURL(blob);
       var a = document.createElement("a");
@@ -628,6 +679,7 @@
             if (data["strength-history-v1"]) saveJSON("strength-history-v1", data["strength-history-v1"]);
             if (data["bodyweight-log-v1"]) saveJSON("bodyweight-log-v1", data["bodyweight-log-v1"]);
             if (data["maxtest-log-v1"]) saveJSON("maxtest-log-v1", data["maxtest-log-v1"]);
+            if (data["session-log-v1"]) saveJSON("session-log-v1", data["session-log-v1"]);
             saveJSON("strength-active-v1", data["strength-active-v1"] || null);
             alert("Sauvegarde restaurée ✓");
             renderGtg();
@@ -838,7 +890,7 @@
   }
 
   function bindMuscuEvents() {
-    document.querySelectorAll(".segmented button").forEach(function(btn) {
+    document.querySelectorAll(".segmented button[data-sub]").forEach(function(btn) {
       btn.onclick = function() { muscuSubTab = btn.getAttribute("data-sub"); renderMuscu(); };
     });
 
@@ -1151,7 +1203,7 @@
   }
 
   /* ================= PLANNING MODULE ================= */
-  var planningSubTab = "semaine"; // semaine | logique
+  var planningSubTab = "paris"; // paris | live | semaine | logique
 
   var PRIORITIES = [
     { rank: "1", label: "Force — Squat prioritaire", color: "var(--accent)", note: "Squat en progression réelle · Deadlift & jambes en maintenance" },
@@ -1165,7 +1217,7 @@
 
   var RACES = [
     { name: "Hyrox Hambourg (duo mixte)", iso: "2026-10-28", date: "28 octobre 2026", note: "Fait en 1h13 — crampes dès le 2e km, bilan en cours", color: "var(--accent)" },
-    { name: "Hyrox Solo Paris", iso: "2026-12-13", date: "13 décembre 2026", note: "Objectif principal de la fenêtre", color: "var(--accent-deep)" }
+    { name: "Hyrox Solo Paris", iso: "2026-12-12", date: "12 décembre 2026", note: "Objectif principal de la fenêtre", color: "var(--accent-deep)" }
   ];
 
   var WEEK = [
@@ -1212,7 +1264,7 @@
   var KEY_WEEKS = [
     { label: "Semaine du 26-30 oct — Taper Hambourg", text: "Volume Force réduit de moitié, aucune nouvelle charge. Athlé/Hyrox club allégés en intensité." },
     { label: "Semaine du 2-8 nov — Récupération post-course", text: "Tout en léger toute la semaine. Reprise normale la semaine suivante." },
-    { label: "Semaine du 7-13 déc — Taper Paris", text: "Même logique que Hambourg : réduction progressive, rien de nouveau, repos priorisé." }
+    { label: "Semaine du 7-12 déc — Taper Paris", text: "Séance clé Hyrox lundi 7, athlé court réduit mardi 8, puis repos et activation. Voir l\'onglet Paris." }
   ];
 
   var PLAN_LOGIC = [
@@ -1225,6 +1277,280 @@
   ];
 
   var NUTRITION_NOTE = "Vigilance permanente, pas une case du planning : avec l\'upper qui remonte en volume, revoir l\'apport protéique et calorique en conséquence plutôt que d\'attendre un signal de régression.";
+
+  /* ================= JOURNAL DE LA SEMAINE ================= */
+  var SESSION_KEY = "session-log-v1";
+  var SESSION_TYPES = {
+    course: "Course", force: "Force", hyrox: "Hyrox", boxe: "Boxe", velo: "Vélo", autre: "Autre"
+  };
+  var DAY_NAMES = ["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"];
+  var weekOffset = 0;
+  var sessFormDate = null; // date ISO quand le formulaire est ouvert
+
+  function getSessions() { return loadJSON(SESSION_KEY, []); }
+  function dateKey(d) { return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()); }
+  function keyToDate(k) { var p = k.split("-").map(Number); return new Date(p[0], p[1]-1, p[2]); }
+  function mondayKeyOf(k) {
+    var d = keyToDate(k);
+    var shift = (d.getDay() + 6) % 7;
+    return dateKey(new Date(d.getFullYear(), d.getMonth(), d.getDate() - shift));
+  }
+  function weekKeysFor(offset) {
+    var m = keyToDate(mondayKeyOf(todayKey()));
+    var out = [];
+    for (var i = 0; i < 7; i++) out.push(dateKey(new Date(m.getFullYear(), m.getMonth(), m.getDate() + offset*7 + i)));
+    return out;
+  }
+  function escHtml(str) {
+    return String(str).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+  function fmtNum(n) { return String(Math.round(n*10)/10).replace(".", ","); }
+  function fmtDur(min) {
+    if (!min) return "";
+    var h = Math.floor(min/60), m = Math.round(min%60);
+    return h > 0 ? (h + "h" + pad(m)) : (m + " min");
+  }
+  function parseNum(v) {
+    var n = parseFloat(String(v || "").replace(",", ".").replace(/[^0-9.]/g, ""));
+    return isNaN(n) || n < 0 ? 0 : n;
+  }
+  function sessionMeta(e) {
+    var parts = [];
+    if (e.km) parts.push(fmtNum(e.km) + " km");
+    if (e.dplus) parts.push(Math.round(e.dplus) + " m D+");
+    if (e.dur) parts.push(fmtDur(e.dur));
+    if (e.rpe) parts.push("ressenti " + e.rpe + "/10");
+    return parts.join(" · ");
+  }
+
+  function renderSessionForm(keys) {
+    var html = '<div class="jr-form">';
+    html += '<div class="f-title">Ajouter une séance</div>';
+    html += '<div class="jr-grid">';
+    html += '<div class="jr-field"><label>Date</label><input type="date" id="sfDate" value="'+sessFormDate+'" max="'+todayKey()+'"></div>';
+    html += '<div class="jr-field"><label>Type</label><select id="sfType">';
+    Object.keys(SESSION_TYPES).forEach(function(k) { html += '<option value="'+k+'">'+SESSION_TYPES[k]+'</option>'; });
+    html += '</select></div>';
+    html += '<div class="jr-field"><label>Distance (km)</label><input type="text" inputmode="decimal" id="sfKm" placeholder="17,7"></div>';
+    html += '<div class="jr-field"><label>Dénivelé + (m)</label><input type="text" inputmode="numeric" id="sfDplus" placeholder="300"></div>';
+    html += '<div class="jr-field"><label>Durée (min)</label><input type="text" inputmode="numeric" id="sfDur" placeholder="95"></div>';
+    html += '<div class="jr-field"><label>Ressenti (1-10)</label><input type="text" inputmode="numeric" id="sfRpe" placeholder="6"></div>';
+    html += '</div>';
+    html += '<div class="jr-field"><label>Compte pour</label><select id="sfFor">';
+    html += '<option value="">Séance en plus du planning</option>';
+    WEEK.forEach(function(d, i) {
+      if (d.tags.length === 1 && d.tags[0] === "repos") return;
+      html += '<option value="'+i+'">'+DAY_NAMES[i]+' — '+escHtml(d.sub)+'</option>';
+    });
+    html += '</select></div>';
+    html += '<div class="jr-field"><label>Note</label><input type="text" id="sfNote" placeholder="Forêt, allure facile…"></div>';
+    html += '<div class="jr-actions"><button class="btn-secondary" id="sfCancel">Annuler</button><button class="btn-primary" id="sfSave">Enregistrer</button></div>';
+    html += '</div>';
+    return html;
+  }
+
+  function renderWeekLive() {
+    var keys = weekKeysFor(weekOffset);
+    var tk = todayKey();
+    var sessions = getSessions();
+    var hist = getHistory();
+    var inWeek = sessions.filter(function(e) { return keys.indexOf(e.date) !== -1; });
+    var forceInWeek = hist.filter(function(h) { return keys.indexOf(h.date) !== -1; });
+
+    var runKm = sum(inWeek.filter(function(e){ return e.type === "course"; }).map(function(e){ return e.km || 0; }));
+    var dplus = sum(inWeek.map(function(e){ return e.dplus || 0; }));
+    var nbForce = forceInWeek.length + inWeek.filter(function(e){ return e.type === "force"; }).length;
+    var nbTotal = inWeek.length + forceInWeek.length;
+
+    var html = '';
+    html += '<div class="wk-nav"><button id="wkPrev">‹</button>';
+    html += '<div class="wk-title">'+(weekOffset === 0 ? "Cette semaine · " : "")+fmtDate(keys[0])+' – '+fmtDate(keys[6])+'</div>';
+    html += '<button id="wkNext"'+(weekOffset >= 0 ? ' style="opacity:0.3;" disabled' : '')+'>›</button></div>';
+
+    html += '<div class="wk-totals">';
+    html += '<div class="wk-total"><div class="v">'+nbTotal+'</div><div class="l">Séances</div></div>';
+    html += '<div class="wk-total"><div class="v">'+nbForce+'/2</div><div class="l">Force</div></div>';
+    html += '<div class="wk-total"><div class="v">'+fmtNum(runKm)+'</div><div class="l">km course</div></div>';
+    html += '<div class="wk-total"><div class="v">'+Math.round(dplus)+'</div><div class="l">m D+</div></div>';
+    html += '</div>';
+
+    if (sessFormDate) html += renderSessionForm(keys);
+    else html += '<button class="btn-primary" id="sfOpen" style="margin-bottom:12px;padding:14px;font-size:14px;">+ Ajouter une séance</button>';
+
+    keys.forEach(function(k, i) {
+      var plan = WEEK[i];
+      var dayEntries = inWeek.filter(function(e){ return e.date === k; });
+      var dayForce = forceInWeek.filter(function(h){ return h.date === k; });
+      var validatedBy = inWeek.filter(function(e){ return e.forDay === i && e.date !== k; });
+      var done = dayEntries.length + dayForce.length + validatedBy.length > 0;
+      html += '<div class="jr-day'+(done ? ' done' : '')+(k === tk ? ' today' : '')+'">';
+      html += '<div class="jr-head"><span class="jr-name">'+DAY_NAMES[i]+'</span><span class="jr-date">'+fmtDate(k)+'</span>';
+      if (k <= tk) html += '<button class="jr-add" data-add-day="'+k+'">+</button>';
+      html += '</div>';
+      html += '<div class="jr-plan">Prévu : '+escHtml(plan.sub)+'</div>';
+      validatedBy.forEach(function(e) {
+        html += '<div class="jr-valid">✓ Validé par la séance du '+DAY_NAMES[keys.indexOf(e.date)].toLowerCase()+' '+fmtDate(e.date)+'</div>';
+      });
+      dayForce.forEach(function(h) {
+        var name = TEMPLATES[h.template] ? TEMPLATES[h.template].name : "Séance de force";
+        html += '<div class="jr-entry"><div class="e-main"><div class="e-title">Force — '+escHtml(name)+'</div><div class="e-meta">Enregistrée dans Muscu</div></div></div>';
+      });
+      dayEntries.forEach(function(e) {
+        html += '<div class="jr-entry"><div class="e-main">';
+        html += '<div class="e-title">'+SESSION_TYPES[e.type]+'</div>';
+        var meta = sessionMeta(e);
+        if (meta) html += '<div class="e-meta">'+meta+'</div>';
+        if (e.forDay !== null && e.forDay !== undefined && keys[e.forDay] !== k) html += '<div class="e-note">Compte pour '+DAY_NAMES[e.forDay].toLowerCase()+' ('+escHtml(WEEK[e.forDay].sub)+')</div>';
+        if (e.note) html += '<div class="e-note">'+escHtml(e.note)+'</div>';
+        html += '</div><button class="e-del" data-del-session="'+e.id+'">×</button></div>';
+      });
+      html += '</div>';
+    });
+
+    html += '<div class="card-flat" style="margin-top:12px;"><div style="font-size:12px;font-weight:700;color:var(--frost2);margin-bottom:4px;">Semaine chamboulée</div><div style="font-size:12px;color:var(--muted);line-height:1.55;">Garde d\'abord les 2 séances de force et la sortie longue. Le reste peut sauter sans conséquence.</div></div>';
+
+    var lastExp = loadJSON("last-export-v1", null);
+    var hasData = sessions.length + hist.length > 0;
+    var age = lastExp ? -daysUntil(lastExp) : null;
+    if (hasData && (age === null || age > 7)) {
+      html += '<div class="plan-note">Dernière sauvegarde : '+(age === null ? "jamais" : "il y a "+age+" jours")+'. Exporte tes données depuis l\'onglet GTG et garde le fichier dans iCloud Drive.</div>';
+    }
+    return html;
+  }
+
+  function bindWeekLiveEvents() {
+    var prev = document.getElementById("wkPrev");
+    if (prev) prev.onclick = function() { weekOffset -= 1; sessFormDate = null; renderPlanning(); };
+    var next = document.getElementById("wkNext");
+    if (next) next.onclick = function() { if (weekOffset < 0) { weekOffset += 1; sessFormDate = null; renderPlanning(); } };
+    var open = document.getElementById("sfOpen");
+    if (open) open.onclick = function() {
+      var keys = weekKeysFor(weekOffset);
+      sessFormDate = keys.indexOf(todayKey()) !== -1 ? todayKey() : keys[6];
+      renderPlanning();
+    };
+    document.querySelectorAll("[data-add-day]").forEach(function(btn) {
+      btn.onclick = function() {
+        sessFormDate = btn.getAttribute("data-add-day");
+        renderPlanning();
+        var f = document.querySelector(".jr-form");
+        if (f && f.scrollIntoView) f.scrollIntoView({ block: "start" });
+      };
+    });
+    var cancel = document.getElementById("sfCancel");
+    if (cancel) cancel.onclick = function() { sessFormDate = null; renderPlanning(); };
+    var save = document.getElementById("sfSave");
+    if (save) save.onclick = function() {
+      var date = document.getElementById("sfDate").value || sessFormDate;
+      if (date > todayKey()) { alert("La date ne peut pas être dans le futur."); return; }
+      var forVal = document.getElementById("sfFor").value;
+      var rpe = Math.round(parseNum(document.getElementById("sfRpe").value));
+      var entry = {
+        id: "s" + Date.now(),
+        date: date,
+        type: document.getElementById("sfType").value,
+        km: parseNum(document.getElementById("sfKm").value),
+        dplus: parseNum(document.getElementById("sfDplus").value),
+        dur: parseNum(document.getElementById("sfDur").value),
+        rpe: rpe >= 1 && rpe <= 10 ? rpe : 0,
+        forDay: forVal === "" ? null : Number(forVal),
+        note: document.getElementById("sfNote").value.trim()
+      };
+      var list = getSessions();
+      list.push(entry);
+      saveJSON(SESSION_KEY, list);
+      sessFormDate = null;
+      // affiche la semaine de la séance saisie
+      var diff = Math.round((keyToDate(mondayKeyOf(date)) - keyToDate(mondayKeyOf(todayKey()))) / (7*24*3600*1000));
+      weekOffset = Math.min(0, diff);
+      renderPlanning();
+    };
+    document.querySelectorAll("[data-del-session]").forEach(function(btn) {
+      btn.onclick = function() {
+        if (!confirm("Supprimer cette séance ?")) return;
+        var id = btn.getAttribute("data-del-session");
+        saveJSON(SESSION_KEY, getSessions().filter(function(e){ return e.id !== id; }));
+        renderPlanning();
+      };
+    });
+  }
+
+  /* ================= PLAN PARIS (jusqu'au 12 déc) ================= */
+  var PARIS_PLAN = [
+    { iso: "2026-12-03", day: "Jeu 3", title: "Footing facile", items: [
+      "35–45 min à l\'allure où tu peux parler",
+      "Pas de fractionné : courbatures du squat",
+      "Option : 20–30 min de vélo très facile le soir" ]},
+    { iso: "2026-12-04", day: "Ven 4", title: "Haut du corps léger", items: [
+      "30 min, sans jambes",
+      "Bench 3×5 · Landmine 2×8/côté · Rowing 3×8" ]},
+    { iso: "2026-12-05", day: "Sam 5", key: true, title: "Qualité — athlé club (long)", items: [
+      "4–5×1000 m à ton allure 10 km, récup 90 s",
+      "8/10 maximum, volume réduit de moitié",
+      "Tu finis avec de la réserve" ]},
+    { iso: "2026-12-06", day: "Dim 6", title: "Vélo facile", items: [
+      "45–60 min en zone 1-2, sans côtes" ]},
+    { iso: "2026-12-07", day: "Lun 7", key: true, title: "Hyrox club — séance clé", items: [
+      "3 × (1 km à allure de course + station à mi-distance)",
+      "SkiErg 500 m · Sled · 30 wall balls",
+      "7/10, 30 min maximum — teste ton gel",
+      "Un doute sur ta fraîcheur : 2 tours au lieu de 3" ]},
+    { iso: "2026-12-08", day: "Mar 8", title: "Athlé court — version réduite", items: [
+      "Échauffement complet avec le groupe",
+      "4×300 m vifs mais relâchés, récup 2 min, 7/10 maximum",
+      "Jambes lourdes : 20 min de footing facile + lignes droites" ]},
+    { iso: "2026-12-09", day: "Mer 9", title: "Repos", items: [
+      "Plus d\'alcool à partir d\'aujourd\'hui" ]},
+    { iso: "2026-12-10", day: "Jeu 10", title: "Footing d\'activation", items: [
+      "20–25 min facile + 4 lignes droites de 20 s",
+      "Nuit de sommeil prioritaire (8 h)" ]},
+    { iso: "2026-12-11", day: "Ven 11", title: "Shakeout + retrait dossard", items: [
+      "12–15 min facile + 3 accélérations de 20 s",
+      "Repas riche en glucides, rien de nouveau",
+      "Coucher tôt (8 h)" ]},
+    { iso: "2026-12-12", day: "Sam 12", race: true, title: "HYROX PARIS", items: [
+      "Petit-déjeuner riche en glucides 2 h 30 à 3 h avant ton départ",
+      "Gel 15 min avant, un 2e vers la 40e minute",
+      "Échauffement 15–20 min avec 3 accélérations",
+      "Km 1-2 : 4:50–5:00 · Km 3-6 : 4:40–4:45 · Km 7-8 : tout donner",
+      "SkiErg 6–7/10 · Wall balls en séries de 10–15",
+      "Crampe qui démarre : lève le pied 30 s, jus de cornichon, repars" ]}
+  ];
+  var PARIS_RULES = [
+    ["1", "Tu n\'ajoutes rien : ni double séance, ni deadlift, ni sauna."],
+    ["2", "8 h de sommeil par nuit — jeudi 10 et vendredi 11 avant tout."],
+    ["3", "Zéro alcool dès mercredi 9."],
+    ["4", "Rien de nouveau le jour J (aliment, chaussures, gel)."],
+    ["5", "Départ lent. 10–15 % sous ton allure de confiance sur les 2 premiers km et les 2 premières stations."]
+  ];
+
+  function renderParisPlan() {
+    var d = daysUntil("2026-12-12");
+    var html = '';
+    html += '<div class="card-flat" style="text-align:center;padding:16px;">';
+    html += '<div style="font-family:var(--font-display);font-size:30px;font-weight:800;color:var(--accent);">'+(d > 0 ? "J-"+d : (d === 0 ? "C\'est aujourd\'hui" : "Course passée"))+'</div>';
+    html += '<div style="font-size:12px;color:var(--muted);margin-top:2px;">Hyrox Solo Paris · samedi 12 décembre · objectif 1h14 (fourchette 1h12–1h18, estimation)</div>';
+    html += '</div>';
+    html += '<div class="section-label">Jour par jour</div>';
+    PARIS_PLAN.forEach(function(p) {
+      var dd = daysUntil(p.iso);
+      var cls = "pp-day" + (p.key ? " key" : "") + (p.race ? " race" : "") + (dd === 0 ? " today" : "") + (dd < 0 ? " past" : "");
+      html += '<div class="'+cls+'">';
+      html += '<div class="pp-head"><span class="pp-name">'+p.day+'</span><span class="pp-title">'+p.title+'</span>';
+      if (dd === 0) html += '<span class="pp-badge">AUJOURD\'HUI</span>';
+      html += '</div>';
+      p.items.forEach(function(it) {
+        html += '<div class="slot-item"><span class="b">●</span><span>'+it+'</span></div>';
+      });
+      html += '</div>';
+    });
+    html += '<div class="section-label">Règles non négociables</div>';
+    html += '<div class="card-flat">';
+    PARIS_RULES.forEach(function(r) { html += '<div class="pp-rule"><b>'+r[0]+'</b><span>'+r[1]+'</span></div>'; });
+    html += '</div>';
+    html += '<div class="plan-note">Douleur à la jambe droite en courant : tu arrêtes la séance. Si les crampes reviennent à l\'entraînement, ralentis tout de suite.</div>';
+    return html;
+  }
 
   function renderPlanning() {
     var html = '';
@@ -1244,17 +1570,23 @@
     html += '</div>';
 
     html += '<div class="segmented">';
-    html += '<button data-psub="semaine" class="'+(planningSubTab==="semaine"?"active":"")+'">Semaine</button>';
+    html += '<button data-psub="paris" class="'+(planningSubTab==="paris"?"active":"")+'">Paris</button>';
+    html += '<button data-psub="live" class="'+(planningSubTab==="live"?"active":"")+'">Ma semaine</button>';
+    html += '<button data-psub="semaine" class="'+(planningSubTab==="semaine"?"active":"")+'">Type</button>';
     html += '<button data-psub="logique" class="'+(planningSubTab==="logique"?"active":"")+'">Logique</button>';
     html += '</div>';
 
-    if (planningSubTab === "semaine") {
+    if (planningSubTab === "paris") {
+      html += renderParisPlan();
+    } else if (planningSubTab === "live") {
+      html += renderWeekLive();
+    } else if (planningSubTab === "semaine") {
       html += '<div class="section-label">Priorités</div>';
       PRIORITIES.forEach(function(p) {
         html += '<div class="prio-row"><div class="prio-rank" style="color:'+p.color+';">'+p.rank+'</div><div><div class="prio-label">'+p.label+'</div><div class="prio-note">'+p.note+'</div></div></div>';
       });
 
-      html += '<div class="section-label">Semaine type — répétée jusqu\'au 13 déc</div>';
+      html += '<div class="section-label">Semaine type — répétée jusqu\'au 12 déc</div>';
       WEEK.forEach(function(d, i) {
         html += '<div class="day-card" data-day-idx="'+i+'">';
         html += '<div class="day-head">';
@@ -1304,6 +1636,7 @@
     document.querySelectorAll("[data-psub]").forEach(function(btn) {
       btn.onclick = function() { planningSubTab = btn.getAttribute("data-psub"); renderPlanning(); };
     });
+    bindWeekLiveEvents();
     document.querySelectorAll(".day-card").forEach(function(card) {
       card.querySelector(".day-head").onclick = function() { card.classList.toggle("open"); };
     });
