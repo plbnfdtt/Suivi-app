@@ -368,6 +368,44 @@
     background: rgba(196,85,46,0.1); border-radius: 6px; padding: 12px 16px; margin-top: 16px;
     font-size: 12px; color: var(--accent); line-height: 1.6;
   }
+
+  /* ==================== TIMER / EMOM ==================== */
+  .tm-row { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px; }
+  .tm-row .tm-lbl { font-size:13px; font-weight:700; }
+  .tm-row .tm-sub { font-size:11px; color:var(--muted); margin-top:2px; }
+  .tm-stepper { display:flex; align-items:center; background:var(--surface2); border-radius:6px; width:150px; flex-shrink:0; }
+  .tm-stepper button { background:none; border:none; width:42px; height:42px; font-size:20px; font-weight:700; color:var(--frost2); cursor:pointer; font-family:var(--font-body); }
+  .tm-stepper button:active { opacity:0.6; }
+  .tm-stepper .tm-val { flex:1; text-align:center; font-family:var(--font-display); font-size:16px; font-weight:800; }
+  .tm-presets { display:flex; gap:6px; flex-wrap:wrap; margin:-6px 0 16px; }
+  .tm-chip { background:var(--surface2); border:none; border-radius:5px; padding:7px 12px; font-size:12px; font-weight:600; color:var(--text-dim); cursor:pointer; font-family:var(--font-body); }
+  .tm-chip.active { background:var(--accent); color:#17140F; }
+  .tm-total { text-align:center; font-size:12px; color:var(--muted); margin:2px 0 14px; }
+  .tm-total b { color:var(--text); font-family:var(--font-display); }
+  .tm-input { width:100%; background:var(--surface2); border:none; border-radius:6px; padding:12px 14px; font-family:var(--font-body); font-size:16px; color:var(--text); -webkit-user-select:text; user-select:text; }
+  .tm-input::placeholder { color:var(--muted); }
+  .tm-toggles { display:flex; gap:8px; margin-bottom:18px; }
+  .tm-toggle { flex:1; background:var(--surface); border:none; border-radius:6px; padding:11px 6px; font-size:12px; font-weight:600; color:var(--muted); cursor:pointer; font-family:var(--font-body); }
+  .tm-toggle.on { background:rgba(196,85,46,0.18); color:var(--accent); }
+  .tm-run { text-align:center; padding-top:8px; }
+  .tm-label { font-family:var(--font-display); font-size:13px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--accent); }
+  .tm-clock { font-family:var(--font-display); font-size:104px; font-weight:800; line-height:1.05; letter-spacing:-0.03em; margin:6px 0 10px; font-variant-numeric:tabular-nums; }
+  .tm-clock.warn { color:var(--yellow); }
+  .tm-clock.cd { color:var(--muted); }
+  .tm-bar { height:8px; background:var(--surface2); border-radius:4px; overflow:hidden; margin:0 0 6px; }
+  .tm-bar > div { height:100%; background:var(--accent); border-radius:4px; }
+  .tm-bar.thin { height:4px; }
+  .tm-bar.thin > div { background:var(--green); }
+  .tm-meta { font-size:11px; color:var(--muted); margin-bottom:18px; display:flex; justify-content:space-between; }
+  .tm-cue { font-size:20px; font-weight:700; margin:6px 0 16px; min-height:26px; }
+  .tm-msg { background:linear-gradient(135deg, rgba(196,85,46,0.18), rgba(139,61,34,0.12)); border:1px solid rgba(196,85,46,0.25); border-radius:8px; padding:16px; font-size:16px; font-weight:700; line-height:1.4; margin-bottom:18px; min-height:56px; display:flex; align-items:center; justify-content:center; }
+  .tm-msg:empty { display:none; }
+  .tm-btns { display:flex; gap:8px; }
+  .tm-btns .btn-primary { flex:2; }
+  .tm-btns .btn-secondary { flex:1; padding:17px 0; }
+  .exo-note { width:100%; background:var(--surface2); border:none; border-left:3px solid transparent; border-radius:6px; padding:9px 12px; margin-bottom:12px; font-family:var(--font-body); font-size:13px; color:var(--text-dim); resize:none; -webkit-user-select:text; user-select:text; }
+  .exo-note.filled { border-left-color:var(--yellow); color:var(--text); }
+  .exo-note::placeholder { color:var(--muted); }
 </style>
 </head>
 <body>
@@ -376,6 +414,7 @@
   <div id="muscuPanel" style="display:none;"></div>
   <div id="progressionPanel" style="display:none;"></div>
   <div id="planningPanel" style="display:none;"></div>
+  <div id="timerPanel" style="display:none;"></div>
 </div>
 
 <div class="tabbar">
@@ -387,6 +426,9 @@
   </button>
   <button class="tab-btn" id="tabProgression">
     <span class="ic">📈</span><span class="lbl">Progrès</span>
+  </button>
+  <button class="tab-btn" id="tabTimer">
+    <span class="ic">⏱️</span><span class="lbl">Timer</span>
   </button>
   <button class="tab-btn" id="tabPlanning">
     <span class="ic">🗓️</span><span class="lbl">Planning</span>
@@ -432,6 +474,8 @@
     document.getElementById("muscuPanel").style.display = tab === "muscu" ? "block" : "none";
     document.getElementById("progressionPanel").style.display = tab === "progression" ? "block" : "none";
     document.getElementById("planningPanel").style.display = tab === "planning" ? "block" : "none";
+    document.getElementById("timerPanel").style.display = tab === "timer" ? "block" : "none";
+    document.getElementById("tabTimer").classList.toggle("active", tab === "timer");
     document.getElementById("tabGtg").classList.toggle("active", tab === "gtg");
     document.getElementById("tabMuscu").classList.toggle("active", tab === "muscu");
     document.getElementById("tabProgression").classList.toggle("active", tab === "progression");
@@ -439,12 +483,14 @@
     if (tab === "gtg") renderGtg();
     else if (tab === "muscu") renderMuscu();
     else if (tab === "progression") renderProgression();
+    else if (tab === "timer") renderTimer();
     else renderPlanning();
   }
   document.getElementById("tabGtg").onclick = function(){ switchTab("gtg"); };
   document.getElementById("tabMuscu").onclick = function(){ switchTab("muscu"); };
   document.getElementById("tabProgression").onclick = function(){ switchTab("progression"); };
   document.getElementById("tabPlanning").onclick = function(){ switchTab("planning"); };
+  document.getElementById("tabTimer").onclick = function(){ switchTab("timer"); };
 
 
   /* ================= GTG MODULE ================= */
@@ -649,7 +695,9 @@
         "strength-history-v1": loadJSON("strength-history-v1", []),
         "bodyweight-log-v1": loadJSON("bodyweight-log-v1", []),
         "maxtest-log-v1": loadJSON("maxtest-log-v1", { pushups: [], pullups: [] }),
-        "session-log-v1": loadJSON("session-log-v1", [])
+        "session-log-v1": loadJSON("session-log-v1", []),
+        "exo-notes-v1": loadJSON("exo-notes-v1", {}),
+        "emom-settings-v1": loadJSON("emom-settings-v1", {})
       };
       saveJSON("last-export-v1", todayKey());
       var blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
@@ -680,6 +728,8 @@
             if (data["bodyweight-log-v1"]) saveJSON("bodyweight-log-v1", data["bodyweight-log-v1"]);
             if (data["maxtest-log-v1"]) saveJSON("maxtest-log-v1", data["maxtest-log-v1"]);
             if (data["session-log-v1"]) saveJSON("session-log-v1", data["session-log-v1"]);
+            if (data["exo-notes-v1"]) saveJSON("exo-notes-v1", data["exo-notes-v1"]);
+            if (data["emom-settings-v1"]) saveJSON("emom-settings-v1", data["emom-settings-v1"]);
             saveJSON("strength-active-v1", data["strength-active-v1"] || null);
             alert("Sauvegarde restaurée ✓");
             renderGtg();
@@ -709,6 +759,13 @@
   var exoDraft = {}; // { exoName: {w, r} } in-memory draft values
   var exoSearchVal = "";
 
+  var EXO_NOTES_KEY = "exo-notes-v1";
+  function getExoNotes() { return loadJSON(EXO_NOTES_KEY, {}); }
+  function setExoNote(name, text) {
+    var n = getExoNotes();
+    if (text.trim()) n[name] = text; else delete n[name];
+    saveJSON(EXO_NOTES_KEY, n);
+  }
   function getActive() { return loadJSON(ACTIVE_KEY, null); }
   function setActive(s) { saveJSON(ACTIVE_KEY, s); }
   function getHistory() { return loadJSON(HISTORY_KEY, []); }
@@ -827,6 +884,9 @@
         html += '<div class="exo-last">Première fois sur cet exercice</div>';
       }
 
+      var exoNote = getExoNotes()[ex.name] || "";
+      html += '<textarea class="exo-note'+(exoNote ? ' filled' : '')+'" rows="2" data-note-exo="'+escHtml(ex.name)+'" placeholder="📝 Note pour la prochaine séance…">'+escHtml(exoNote)+'</textarea>';
+
       if (ex.sets.length) {
         html += '<div class="set-list">';
         ex.sets.forEach(function(s) {
@@ -890,6 +950,11 @@
   }
 
   function bindMuscuEvents() {
+    document.querySelectorAll("[data-note-exo]").forEach(function(ta) {
+      var save = function() { setExoNote(ta.getAttribute("data-note-exo"), ta.value); ta.classList.toggle("filled", !!ta.value.trim()); };
+      ta.oninput = save;
+      ta.onchange = save;
+    });
     document.querySelectorAll(".segmented button[data-sub]").forEach(function(btn) {
       btn.onclick = function() { muscuSubTab = btn.getAttribute("data-sub"); renderMuscu(); };
     });
@@ -1281,7 +1346,7 @@
   /* ================= JOURNAL DE LA SEMAINE ================= */
   var SESSION_KEY = "session-log-v1";
   var SESSION_TYPES = {
-    course: "Course", force: "Force", hyrox: "Hyrox", boxe: "Boxe", velo: "Vélo", autre: "Autre"
+    course: "Course", force: "Force", hyrox: "Hyrox", boxe: "Boxe", velo: "Vélo", emom: "EMOM", autre: "Autre"
   };
   var DAY_NAMES = ["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"];
   var weekOffset = 0;
@@ -1653,6 +1718,304 @@
         });
         switchTab("muscu");
       };
+    });
+  }
+
+  /* ================= TIMER / EMOM ================= */
+  var EMOM_KEY = "emom-settings-v1";
+  var EMOM_CD_MS = 10000;
+  var EMOM_DEFAULTS = { rounds: 10, roundSec: 60, cue: "", style: "mix", voice: false, sound: true };
+
+  var MOTIV_GOGGINS = [
+    "Stay hard. Personne ne le fera à ta place.",
+    "Ton cerveau te dit d'arrêter. Il ment : tu n'es qu'à 40 %.",
+    "Inconfortable ? Parfait. C'est là que ça commence.",
+    "Qui va porter les bateaux ? C'est toi.",
+    "Les excuses ne soulèvent rien. Bouge.",
+    "Tu as dit que tu le ferais. Fais-le.",
+    "Le mental lâche avant le corps. Ne lâche pas.",
+    "Souffre maintenant, sois fier ce soir.",
+    "Quand tu crois avoir fini, il t'en reste encore le double.",
+    "Pas de pitié pour la version fatiguée de toi."
+  ];
+  var MOTIV_EDDIE = [
+    "BEAST MODE ! Chaque rep est une bataille gagnée.",
+    "Tu veux être une légende ? Alors pousse encore.",
+    "Soulève comme si 500 kg t'attendaient.",
+    "La douleur est temporaire, la gloire reste.",
+    "Respire, serre, explose. Allez !",
+    "Tu es plus fort que ce que tu crois. Prouve-le.",
+    "Pas de demi-rep. Tout ou rien.",
+    "Les monstres ne s'arrêtent pas, ils passent la vitesse supérieure.",
+    "Ça brûle ? C'est que tu grandis.",
+    "Encore un tour et tu es un cran au-dessus."
+  ];
+
+  var emom = {
+    settings: Object.assign({}, EMOM_DEFAULTS, loadJSON(EMOM_KEY, {})),
+    phase: "idle", // idle | running | paused | done
+    elapsed: 0, startAt: 0, interval: null,
+    lastRound: -1, lastEvt: "", msg: "",
+    deck: { g: [], e: [] }, audio: null, wake: null
+  };
+
+  function emomSave() { saveJSON(EMOM_KEY, emom.settings); }
+  function fmtClock(sec) { sec = Math.max(0, Math.round(sec)); return pad(Math.floor(sec/60)) + ":" + pad(sec % 60); }
+  function fmtRoundSec(sec) { return sec < 60 ? sec + " s" : (sec % 60 === 0 ? (sec/60) + " min" : Math.floor(sec/60) + "′" + pad(sec%60)); }
+
+  function emomPos() {
+    var s = emom.settings;
+    var t = emom.elapsed + (emom.startAt ? Date.now() - emom.startAt : 0);
+    var rm = s.roundSec * 1000, total = s.rounds * rm;
+    if (t < EMOM_CD_MS) return { kind: "cd", left: Math.ceil((EMOM_CD_MS - t) / 1000) };
+    var r = t - EMOM_CD_MS;
+    if (r >= total) return { kind: "done" };
+    return {
+      kind: "run", round: Math.floor(r / rm), left: Math.ceil((rm - (r % rm)) / 1000),
+      frac: (r % rm) / rm, totalLeft: Math.ceil((total - r) / 1000), totalFrac: r / total
+    };
+  }
+
+  function emomCue(round) {
+    var parts = emom.settings.cue.split("|").map(function(x){ return x.trim(); }).filter(Boolean);
+    return parts.length ? parts[round % parts.length] : "";
+  }
+
+  function emomDraw(key, pool) {
+    if (!emom.deck[key].length) {
+      emom.deck[key] = pool.slice().sort(function(){ return Math.random() - 0.5; });
+    }
+    return emom.deck[key].pop();
+  }
+  function emomPickMsg(round) {
+    var st = emom.settings.style, n = emom.settings.rounds;
+    if (st === "off") return "";
+    if (n > 1 && round === n - 1) return "DERNIER TOUR. Vide le réservoir, zéro regret.";
+    if (n >= 4 && round === Math.floor(n / 2)) return "Mi-parcours. C'est maintenant que ça se joue.";
+    if (round === 0) return st === "eddie" ? "C'est parti. Montre qui est le patron." : "C'est parti. Stay hard.";
+    if (st === "goggins" || (st === "mix" && round % 2 === 1)) return emomDraw("g", MOTIV_GOGGINS);
+    return emomDraw("e", MOTIV_EDDIE);
+  }
+
+  function emomBeep(freq, dur) {
+    if (!emom.settings.sound || !emom.audio) return;
+    try {
+      var ctx = emom.audio, o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = "square"; o.frequency.value = freq; g.gain.value = 0.15;
+      o.connect(g); g.connect(ctx.destination);
+      o.start(); o.stop(ctx.currentTime + dur);
+    } catch (e) {}
+  }
+  function emomVibrate(p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
+  function emomSpeak(text) {
+    if (!emom.settings.voice || !window.speechSynthesis || !text) return;
+    try {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = "fr-FR"; u.rate = 1.05; u.pitch = 0.8;
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+  function emomWake(on) {
+    try {
+      if (on && navigator.wakeLock) {
+        navigator.wakeLock.request("screen").then(function(l){ emom.wake = l; }).catch(function(){});
+      } else if (!on && emom.wake) { emom.wake.release(); emom.wake = null; }
+    } catch (e) {}
+  }
+  document.addEventListener("visibilitychange", function() {
+    if (!document.hidden && emom.phase === "running") { emomWake(true); emomTick(); }
+  });
+
+  function emomUpdateDom(p) {
+    var $ = function(id){ return document.getElementById(id); };
+    if (!$("emClock")) return;
+    var s = emom.settings;
+    if (p.kind === "cd") {
+      $("emLabel").textContent = "Départ dans";
+      $("emClock").textContent = p.left;
+      $("emClock").className = "tm-clock cd";
+      $("emBar").style.width = "0%"; $("emTotalBar").style.width = "0%";
+      $("emMeta").textContent = s.rounds + " tours × " + fmtRoundSec(s.roundSec);
+      $("emCue").textContent = emomCue(0);
+      $("emMsg").textContent = "";
+    } else if (p.kind === "run") {
+      $("emLabel").textContent = "Tour " + (p.round + 1) + " / " + s.rounds;
+      $("emClock").textContent = fmtClock(p.left);
+      $("emClock").className = "tm-clock" + (p.left <= 3 ? " warn" : "");
+      $("emBar").style.width = (p.frac * 100).toFixed(1) + "%";
+      $("emTotalBar").style.width = (p.totalFrac * 100).toFixed(1) + "%";
+      $("emMeta").textContent = "Reste " + fmtClock(p.totalLeft) + " au total";
+      $("emCue").textContent = emomCue(p.round);
+      $("emMsg").textContent = emom.msg;
+    }
+  }
+
+  function emomTick() {
+    var p = emomPos();
+    if (p.kind === "done") { emomFinish(); return; }
+    if (p.kind === "cd") {
+      var k = "cd" + p.left;
+      if (k !== emom.lastEvt) { emom.lastEvt = k; if (p.left <= 3) emomBeep(660, 0.12); }
+    } else {
+      if (p.round !== emom.lastRound) {
+        emom.lastRound = p.round;
+        emom.msg = emomPickMsg(p.round);
+        emomBeep(1000, 0.45); emomVibrate([200, 80, 200]);
+        emomSpeak((p.round + 1 === emom.settings.rounds ? "" : "Tour " + (p.round + 1) + ". ") + emom.msg);
+        emom.lastEvt = "r" + p.round;
+      } else {
+        var k2 = "s" + p.round + "-" + p.left;
+        if (p.left <= 3 && k2 !== emom.lastEvt) { emom.lastEvt = k2; emomBeep(660, 0.12); }
+      }
+    }
+    emomUpdateDom(p);
+  }
+
+  function emomRun() {
+    clearInterval(emom.interval);
+    emom.interval = setInterval(emomTick, 200);
+    emomTick();
+  }
+  function emomStart() {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    try {
+      if (AC && !emom.audio) emom.audio = new AC();
+      if (emom.audio && emom.audio.state === "suspended") emom.audio.resume();
+    } catch (e) {}
+    emom.phase = "running"; emom.elapsed = 0; emom.startAt = Date.now();
+    emom.lastRound = -1; emom.lastEvt = ""; emom.msg = "";
+    emomWake(true);
+    renderTimer();
+    emomRun();
+  }
+  function emomPause() {
+    emom.elapsed += Date.now() - emom.startAt; emom.startAt = 0;
+    emom.phase = "paused"; clearInterval(emom.interval);
+    try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
+    renderTimer();
+  }
+  function emomResume() {
+    emom.startAt = Date.now(); emom.phase = "running";
+    renderTimer(); emomRun();
+  }
+  function emomStop() {
+    clearInterval(emom.interval); emom.phase = "idle"; emom.elapsed = 0; emom.startAt = 0;
+    try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
+    emomWake(false); renderTimer();
+  }
+  function emomFinish() {
+    clearInterval(emom.interval); emom.phase = "done"; emom.startAt = 0;
+    emomBeep(880, 0.2); setTimeout(function(){ emomBeep(880, 0.2); }, 300); setTimeout(function(){ emomBeep(1200, 0.6); }, 600);
+    emomVibrate([300, 100, 300, 100, 600]);
+    emomSpeak("Terminé. Tu l'as fait.");
+    emomWake(false); renderTimer();
+  }
+
+  function renderTimer() {
+    var s = emom.settings, html = "";
+    html += '<div class="page-header"><div class="eyebrow">Intervalles</div><h1>Timer</h1><div class="sub">EMOM · Every Minute On the Minute</div></div>';
+    html += '<div class="wrap">';
+
+    if (emom.phase === "idle") {
+      html += '<div class="card">';
+      html += '<div class="tm-row"><div><div class="tm-lbl">Nombre de tours</div><div class="tm-sub">12 tours à 60 s = 12 minutes</div></div>';
+      html += '<div class="tm-stepper"><button data-tm="rounds" data-d="-1">–</button><div class="tm-val">'+s.rounds+'</div><button data-tm="rounds" data-d="1">+</button></div></div>';
+      html += '<div class="tm-presets">';
+      [8,10,12,15,20,30].forEach(function(n){ html += '<button class="tm-chip'+(s.rounds===n?' active':'')+'" data-tm-set="rounds" data-v="'+n+'">'+n+'</button>'; });
+      html += '</div>';
+      html += '<div class="tm-row"><div><div class="tm-lbl">Durée d\'un tour</div><div class="tm-sub">60 s = EMOM, 120 s = E2MOM</div></div>';
+      html += '<div class="tm-stepper"><button data-tm="roundSec" data-d="-5">–</button><div class="tm-val">'+fmtRoundSec(s.roundSec)+'</div><button data-tm="roundSec" data-d="5">+</button></div></div>';
+      html += '<div class="tm-presets">';
+      [30,45,60,90,120,180].forEach(function(n){ html += '<button class="tm-chip'+(s.roundSec===n?' active':'')+'" data-tm-set="roundSec" data-v="'+n+'">'+fmtRoundSec(n)+'</button>'; });
+      html += '</div>';
+      html += '<div class="tm-total">Durée totale : <b>'+fmtClock(s.rounds*s.roundSec)+'</b></div>';
+      html += '<div class="section-label" style="margin-top:6px;">Consigne par tour</div>';
+      html += '<input type="text" class="tm-input" id="tmCue" value="'+escHtml(s.cue)+'" placeholder="12 wall balls | 10 cal SkiErg" maxlength="120">';
+      html += '<div class="section-help" style="margin:8px 0 0;">Sépare deux consignes avec | pour les alterner un tour sur deux.</div>';
+      html += '</div>';
+
+      html += '<div class="section-label">Motivation</div>';
+      html += '<div class="segmented">';
+      [["goggins","Goggins"],["eddie","Eddie"],["mix","Mix"],["off","Off"]].forEach(function(o){
+        html += '<button data-tm-style="'+o[0]+'" class="'+(s.style===o[0]?'active':'')+'">'+o[1]+'</button>';
+      });
+      html += '</div>';
+      html += '<div class="tm-toggles">';
+      html += '<button class="tm-toggle'+(s.sound?' on':'')+'" data-tm-toggle="sound">🔔 Bips '+(s.sound?'activés':'coupés')+'</button>';
+      html += '<button class="tm-toggle'+(s.voice?' on':'')+'" data-tm-toggle="voice">🗣️ Voix '+(s.voice?'activée':'coupée')+'</button>';
+      html += '</div>';
+      html += '<button class="btn-primary" id="tmStart">▶ Démarrer (départ dans 10 s)</button>';
+      html += '<div class="footer-note">Garde l\'écran allumé pendant la séance : un téléphone verrouillé met les bips en pause.</div>';
+    } else if (emom.phase === "done") {
+      html += '<div class="card ring-card"><div style="font-size:42px;margin-bottom:6px;">🔥</div>';
+      html += '<div class="passes-count" style="font-size:28px;">Terminé</div>';
+      html += '<div style="font-size:13px;color:var(--muted);margin-top:6px;">'+s.rounds+' tours × '+fmtRoundSec(s.roundSec)+' · '+fmtClock(s.rounds*s.roundSec)+'</div>';
+      if (s.cue) html += '<div style="font-size:13px;color:var(--text-dim);margin-top:6px;">'+escHtml(s.cue)+'</div>';
+      html += '</div>';
+      html += '<div class="jr-field"><label>Ressenti (1-10, facultatif)</label><input type="text" inputmode="numeric" id="tmRpe" placeholder="8"></div>';
+      html += '<div class="tm-btns"><button class="btn-secondary" id="tmClose">Fermer</button><button class="btn-primary" id="tmSave">Enregistrer dans Ma semaine</button></div>';
+    } else {
+      html += '<div class="tm-run">';
+      html += '<div class="tm-label" id="emLabel"></div>';
+      html += '<div class="tm-clock" id="emClock"></div>';
+      html += '<div class="tm-bar"><div id="emBar" style="width:0%"></div></div>';
+      html += '<div class="tm-bar thin"><div id="emTotalBar" style="width:0%"></div></div>';
+      html += '<div class="tm-meta"><span id="emMeta"></span><span>'+(emom.phase === "paused" ? "⏸ EN PAUSE" : "")+'</span></div>';
+      html += '<div class="tm-cue" id="emCue"></div>';
+      html += '<div class="tm-msg" id="emMsg"></div>';
+      html += '<div class="tm-btns">';
+      html += emom.phase === "paused"
+        ? '<button class="btn-primary" id="tmResume">▶ Reprendre</button>'
+        : '<button class="btn-primary" id="tmPause">⏸ Pause</button>';
+      html += '<button class="btn-secondary" id="tmStop">■ Stop</button></div>';
+      html += '</div>';
+    }
+    html += '</div>';
+    document.getElementById("timerPanel").innerHTML = html;
+    bindTimerEvents();
+    if (emom.phase === "running" || emom.phase === "paused") emomUpdateDom(emomPos());
+  }
+
+  function bindTimerEvents() {
+    var s = emom.settings;
+    var clamp = function(v, lo, hi){ return Math.max(lo, Math.min(hi, v)); };
+    document.querySelectorAll("[data-tm]").forEach(function(b) {
+      b.onclick = function() {
+        var f = b.getAttribute("data-tm"), d = Number(b.getAttribute("data-d"));
+        s[f] = f === "rounds" ? clamp(s[f] + d, 1, 99) : clamp(s[f] + d, 10, 600);
+        emomSave(); renderTimer();
+      };
+    });
+    document.querySelectorAll("[data-tm-set]").forEach(function(b) {
+      b.onclick = function() { s[b.getAttribute("data-tm-set")] = Number(b.getAttribute("data-v")); emomSave(); renderTimer(); };
+    });
+    document.querySelectorAll("[data-tm-style]").forEach(function(b) {
+      b.onclick = function() { s.style = b.getAttribute("data-tm-style"); emomSave(); renderTimer(); };
+    });
+    document.querySelectorAll("[data-tm-toggle]").forEach(function(b) {
+      b.onclick = function() { var k = b.getAttribute("data-tm-toggle"); s[k] = !s[k]; emomSave(); renderTimer(); };
+    });
+    var cue = document.getElementById("tmCue");
+    if (cue) cue.oninput = function() { s.cue = cue.value; emomSave(); };
+    var on = function(id, fn) { var el = document.getElementById(id); if (el) el.onclick = fn; };
+    on("tmStart", emomStart);
+    on("tmPause", emomPause);
+    on("tmResume", emomResume);
+    on("tmStop", function() { if (confirm("Arrêter l'EMOM en cours ?")) emomStop(); });
+    on("tmClose", emomStop);
+    on("tmSave", function() {
+      var rpe = Math.round(parseNum(document.getElementById("tmRpe").value));
+      var list = getSessions();
+      list.push({
+        id: "s" + Date.now(), date: todayKey(), type: "emom", km: 0, dplus: 0,
+        dur: Math.round(s.rounds * s.roundSec / 60), rpe: rpe >= 1 && rpe <= 10 ? rpe : 0, forDay: null,
+        note: "EMOM " + s.rounds + "×" + fmtRoundSec(s.roundSec) + (s.cue ? " — " + s.cue : "")
+      });
+      saveJSON(SESSION_KEY, list);
+      emomStop();
+      weekOffset = 0;
+      planningSubTab = "live"; switchTab("planning");
     });
   }
 
