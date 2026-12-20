@@ -346,6 +346,9 @@
   .pp-rule { display: flex; gap: 10px; padding: 8px 0; border-top: 1px solid var(--border); font-size: 12px; color: var(--text-dim); line-height: 1.5; }
   .pp-rule:first-child { border-top: none; }
   .pp-rule b { color: var(--accent); font-family: var(--font-display); }
+  .exo-note { width:100%; background:var(--surface2); border:none; border-left:3px solid transparent; border-radius:6px; padding:9px 12px; margin-bottom:12px; font-family:var(--font-body); font-size:13px; color:var(--text-dim); resize:none; -webkit-user-select:text; user-select:text; }
+  .exo-note.filled { border-left-color:var(--yellow); color:var(--text); }
+  .exo-note::placeholder { color:var(--muted); }
   .plan-note {
     background: rgba(201,154,61,0.1); border-radius: 6px; padding: 12px 16px; margin-top: 8px;
     font-size: 12px; color: var(--yellow); line-height: 1.6;
@@ -368,44 +371,6 @@
     background: rgba(196,85,46,0.1); border-radius: 6px; padding: 12px 16px; margin-top: 16px;
     font-size: 12px; color: var(--accent); line-height: 1.6;
   }
-
-  /* ==================== TIMER / EMOM ==================== */
-  .tm-row { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px; }
-  .tm-row .tm-lbl { font-size:13px; font-weight:700; }
-  .tm-row .tm-sub { font-size:11px; color:var(--muted); margin-top:2px; }
-  .tm-stepper { display:flex; align-items:center; background:var(--surface2); border-radius:6px; width:150px; flex-shrink:0; }
-  .tm-stepper button { background:none; border:none; width:42px; height:42px; font-size:20px; font-weight:700; color:var(--frost2); cursor:pointer; font-family:var(--font-body); }
-  .tm-stepper button:active { opacity:0.6; }
-  .tm-stepper .tm-val { flex:1; text-align:center; font-family:var(--font-display); font-size:16px; font-weight:800; }
-  .tm-presets { display:flex; gap:6px; flex-wrap:wrap; margin:-6px 0 16px; }
-  .tm-chip { background:var(--surface2); border:none; border-radius:5px; padding:7px 12px; font-size:12px; font-weight:600; color:var(--text-dim); cursor:pointer; font-family:var(--font-body); }
-  .tm-chip.active { background:var(--accent); color:#17140F; }
-  .tm-total { text-align:center; font-size:12px; color:var(--muted); margin:2px 0 14px; }
-  .tm-total b { color:var(--text); font-family:var(--font-display); }
-  .tm-input { width:100%; background:var(--surface2); border:none; border-radius:6px; padding:12px 14px; font-family:var(--font-body); font-size:16px; color:var(--text); -webkit-user-select:text; user-select:text; }
-  .tm-input::placeholder { color:var(--muted); }
-  .tm-toggles { display:flex; gap:8px; margin-bottom:18px; }
-  .tm-toggle { flex:1; background:var(--surface); border:none; border-radius:6px; padding:11px 6px; font-size:12px; font-weight:600; color:var(--muted); cursor:pointer; font-family:var(--font-body); }
-  .tm-toggle.on { background:rgba(196,85,46,0.18); color:var(--accent); }
-  .tm-run { text-align:center; padding-top:8px; }
-  .tm-label { font-family:var(--font-display); font-size:13px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--accent); }
-  .tm-clock { font-family:var(--font-display); font-size:104px; font-weight:800; line-height:1.05; letter-spacing:-0.03em; margin:6px 0 10px; font-variant-numeric:tabular-nums; }
-  .tm-clock.warn { color:var(--yellow); }
-  .tm-clock.cd { color:var(--muted); }
-  .tm-bar { height:8px; background:var(--surface2); border-radius:4px; overflow:hidden; margin:0 0 6px; }
-  .tm-bar > div { height:100%; background:var(--accent); border-radius:4px; }
-  .tm-bar.thin { height:4px; }
-  .tm-bar.thin > div { background:var(--green); }
-  .tm-meta { font-size:11px; color:var(--muted); margin-bottom:18px; display:flex; justify-content:space-between; }
-  .tm-cue { font-size:20px; font-weight:700; margin:6px 0 16px; min-height:26px; }
-  .tm-msg { background:linear-gradient(135deg, rgba(196,85,46,0.18), rgba(139,61,34,0.12)); border:1px solid rgba(196,85,46,0.25); border-radius:8px; padding:16px; font-size:16px; font-weight:700; line-height:1.4; margin-bottom:18px; min-height:56px; display:flex; align-items:center; justify-content:center; }
-  .tm-msg:empty { display:none; }
-  .tm-btns { display:flex; gap:8px; }
-  .tm-btns .btn-primary { flex:2; }
-  .tm-btns .btn-secondary { flex:1; padding:17px 0; }
-  .exo-note { width:100%; background:var(--surface2); border:none; border-left:3px solid transparent; border-radius:6px; padding:9px 12px; margin-bottom:12px; font-family:var(--font-body); font-size:13px; color:var(--text-dim); resize:none; -webkit-user-select:text; user-select:text; }
-  .exo-note.filled { border-left-color:var(--yellow); color:var(--text); }
-  .exo-note::placeholder { color:var(--muted); }
 </style>
 </head>
 <body>
@@ -414,7 +379,6 @@
   <div id="muscuPanel" style="display:none;"></div>
   <div id="progressionPanel" style="display:none;"></div>
   <div id="planningPanel" style="display:none;"></div>
-  <div id="timerPanel" style="display:none;"></div>
 </div>
 
 <div class="tabbar">
@@ -426,9 +390,6 @@
   </button>
   <button class="tab-btn" id="tabProgression">
     <span class="ic">📈</span><span class="lbl">Progrès</span>
-  </button>
-  <button class="tab-btn" id="tabTimer">
-    <span class="ic">⏱️</span><span class="lbl">Timer</span>
   </button>
   <button class="tab-btn" id="tabPlanning">
     <span class="ic">🗓️</span><span class="lbl">Planning</span>
@@ -474,8 +435,6 @@
     document.getElementById("muscuPanel").style.display = tab === "muscu" ? "block" : "none";
     document.getElementById("progressionPanel").style.display = tab === "progression" ? "block" : "none";
     document.getElementById("planningPanel").style.display = tab === "planning" ? "block" : "none";
-    document.getElementById("timerPanel").style.display = tab === "timer" ? "block" : "none";
-    document.getElementById("tabTimer").classList.toggle("active", tab === "timer");
     document.getElementById("tabGtg").classList.toggle("active", tab === "gtg");
     document.getElementById("tabMuscu").classList.toggle("active", tab === "muscu");
     document.getElementById("tabProgression").classList.toggle("active", tab === "progression");
@@ -483,29 +442,32 @@
     if (tab === "gtg") renderGtg();
     else if (tab === "muscu") renderMuscu();
     else if (tab === "progression") renderProgression();
-    else if (tab === "timer") renderTimer();
     else renderPlanning();
   }
   document.getElementById("tabGtg").onclick = function(){ switchTab("gtg"); };
   document.getElementById("tabMuscu").onclick = function(){ switchTab("muscu"); };
   document.getElementById("tabProgression").onclick = function(){ switchTab("progression"); };
   document.getElementById("tabPlanning").onclick = function(){ switchTab("planning"); };
-  document.getElementById("tabTimer").onclick = function(){ switchTab("timer"); };
 
 
   /* ================= GTG MODULE ================= */
   var GTG_KEY = "gtg-log-v1";
   var DAY_TYPES = {
-    normal:   { label: "Normal", pushups: 22, pullups: 6, note: "4 passages — objectif complet" },
-    upperHvy: { label: "Upper lourd", pushups: 11, pullups: 0, note: "Pompes 1-2 passages matin · Tractions 0" },
-    rest:     { label: "Repos / off", pushups: 24, pullups: 7, note: "Journée idéale — 4-5 passages possibles" }
+    normal:   { label: "Normal", pushups: 18, pullups: 7, note: "Mar · Mer · Ven · Dim — 3-4 passages, tractions ~40 % du max" },
+    upperHvy: { label: "Jour force", pushups: 15, pullups: 0, note: "Lun · Jeu (tractions lestées) — pompes seulement, 2 passages" },
+    rest:     { label: "Off", pushups: 20, pullups: 8, note: "Journée calme — 4 passages possibles" }
   };
   var RULES = [
-    "Jamais à l'échec — stoppe loin de la limite, chaque rep propre",
-    "Min 15 min entre deux passages",
-    "Jours Upper lourds : pompes le matin, tractions zéro",
-    "Ancre les passages sur des déclencheurs du quotidien"
+    "Jamais à l'échec — une rep qui ralentit, tu arrêtes le passage",
+    "Zéro traction GTG les jours de tractions lestées (lun, jeu)",
+    "Stop GTG 3 jours avant une course ou un test de force",
+    "Dès février : remplace 1 passage de tractions par une suspension 30-60 s (Spartan)"
   ];
+  function defaultDayType(key) {
+    var p = key.split("-").map(Number);
+    var wd = new Date(p[0], p[1]-1, p[2]).getDay();
+    return (wd === 1 || wd === 4) ? "upperHvy" : "normal";
+  }
   var gtgDayType = "normal";
   var gtgFlashTimeout = null;
 
@@ -523,7 +485,7 @@
     return ["Dim","Lun","Mar","Mer","Jeu","Ven","Sam"][d.getDay()];
   }
   function gtgGetEntry(log, key) {
-    return log[key] || { pushups: [], pullups: [], passes: 0, lastTs: 0, dayType: "normal" };
+    return log[key] || { pushups: [], pullups: [], passes: 0, lastTs: 0, dayType: defaultDayType(key) };
   }
 
   function renderGtg() {
@@ -563,14 +525,6 @@
     html += '<div class="volume-card" style="background:rgba(139,61,34,0.14);"><div class="icon">⬆️</div><div class="label">Tractions</div><div class="num" style="color:var(--accent-deep);">'+pullDone+'</div><div class="per">'+(cfg.pullups>0?cfg.pullups+'/passage':'0 ce jour')+'</div></div>';
     html += '</div>';
 
-    var minGapMs = 15*60*1000;
-    if (today.lastTs > 0) {
-      var mins = Math.floor((Date.now()-today.lastTs)/60000);
-      var can = (Date.now()-today.lastTs) >= minGapMs;
-      html += '<div class="gap-banner show" style="background:'+(can?'rgba(143,160,92,0.15)':'rgba(201,154,61,0.15)')+';color:'+(can?'var(--green)':'var(--yellow)')+';">';
-      html += can ? ('✓ Prêt pour le prochain passage (dernier il y a '+mins+' min)') : ('⏳ Dernier passage il y a '+mins+' min — patiente '+(15-mins)+' min');
-      html += '</div>';
-    }
     html += '<div class="flash" id="gtgFlash"></div>';
 
     html += '<button class="btn-primary" id="gtgAddPass">+ Valider un passage</button>';
@@ -648,19 +602,12 @@
       cur.dayType = gtgDayType;
       var cfg = DAY_TYPES[gtgDayType];
       var now = Date.now();
-      var gap = now - (cur.lastTs||0);
-      var tooSoon = cur.lastTs && gap < 15*60*1000;
       cur.pushups.push(cfg.pushups);
       if (cfg.pullups>0) cur.pullups.push(cfg.pullups);
       cur.passes += 1; cur.lastTs = now;
       log[tk] = cur; saveJSON(GTG_KEY, log);
       renderGtg();
-      if (tooSoon) {
-        var left = Math.ceil((15*60*1000-gap)/60000);
-        gtgShowFlash("warn", "Compté, mais espace un peu plus : "+left+" min conseillées.");
-      } else {
-        gtgShowFlash("ok", "Passage "+cur.passes+" validé ✓");
-      }
+      gtgShowFlash("ok", "Passage "+cur.passes+" validé ✓");
     };
     var undoBtn = document.getElementById("gtgUndo");
     if (undoBtn) undoBtn.onclick = function() {
@@ -696,8 +643,7 @@
         "bodyweight-log-v1": loadJSON("bodyweight-log-v1", []),
         "maxtest-log-v1": loadJSON("maxtest-log-v1", { pushups: [], pullups: [] }),
         "session-log-v1": loadJSON("session-log-v1", []),
-        "exo-notes-v1": loadJSON("exo-notes-v1", {}),
-        "emom-settings-v1": loadJSON("emom-settings-v1", {})
+        "exo-notes-v1": loadJSON("exo-notes-v1", {})
       };
       saveJSON("last-export-v1", todayKey());
       var blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
@@ -729,7 +675,6 @@
             if (data["maxtest-log-v1"]) saveJSON("maxtest-log-v1", data["maxtest-log-v1"]);
             if (data["session-log-v1"]) saveJSON("session-log-v1", data["session-log-v1"]);
             if (data["exo-notes-v1"]) saveJSON("exo-notes-v1", data["exo-notes-v1"]);
-            if (data["emom-settings-v1"]) saveJSON("emom-settings-v1", data["emom-settings-v1"]);
             saveJSON("strength-active-v1", data["strength-active-v1"] || null);
             alert("Sauvegarde restaurée ✓");
             renderGtg();
@@ -747,17 +692,18 @@
   var HISTORY_KEY = "strength-history-v1";
 
   var TEMPLATES = {
-    forceA: { name: "Force A (Lundi)", icon: "🅰️", exos: ["Squat","Bench Press","Landmine Press","Rowing barre","Tractions lestées","Ab Wheel"] },
-    forceB: { name: "Force B (Jeudi)", icon: "🅱️", exos: ["Deadlift","Front Squat","Bench Press","Landmine Press","Dips","Ab Wheel"] },
+    forceA: { name: "Force A (Lundi)", icon: "🅰️", exos: ["Squat","Trap bar deadlift","Split squat bulgare","Nordic hamstring","Tractions lestées","Bench Press"] },
+    forceB: { name: "Force B (Jeudi)", icon: "🅱️", exos: ["Bench Press","Landmine Press","Rowing poitrine appuyée","Tractions lestées","Farmer Carry","Mollets","Pallof press"] },
+    hautA: { name: "Haut A — sans matériel", icon: "🎒", exos: ["Tractions lestées (sac)","Pompes lestées (sac)","Dips entre chaises","Face pull élastique","Split squat bulgare","Mollets"] },
+    hautB: { name: "Haut B — masse", icon: "🔥", exos: ["Pompes élastique","Tractions prise serrée tempo","Pike push-ups","Rowing élastique","Curl élastique","Extension triceps élastique"] },
     libre: { name: "Libre", icon: "✨", exos: [] }
   };
   var EXO_POOL = ["Squat","Front Squat","Deadlift","Bench Press","Strict Press","Landmine Press",
     "Tractions lestées","Dips","Rowing barre","Fentes chargées","Hip Thrust","Step-up lesté",
-    "Ab Wheel","Farmer Carry","Zercher Carry","Burpees","Good Morning"];
-
-  var muscuSubTab = "seance"; // seance | historique
-  var exoDraft = {}; // { exoName: {w, r} } in-memory draft values
-  var exoSearchVal = "";
+    "Ab Wheel","Farmer Carry","Zercher Carry","Burpees","Good Morning","Trap bar deadlift","RDL",
+    "Split squat bulgare","Nordic hamstring","Rowing poitrine appuyée","Mollets","Tibial raises","Pallof press","Suspension barre",
+    "Tractions lestées (sac)","Pompes lestées (sac)","Dips entre chaises","Face pull élastique","Pompes élastique",
+    "Tractions prise serrée tempo","Pike push-ups","Rowing élastique","Curl élastique","Extension triceps élastique","Rowing inversé"];
 
   var EXO_NOTES_KEY = "exo-notes-v1";
   function getExoNotes() { return loadJSON(EXO_NOTES_KEY, {}); }
@@ -766,6 +712,11 @@
     if (text.trim()) n[name] = text; else delete n[name];
     saveJSON(EXO_NOTES_KEY, n);
   }
+
+  var muscuSubTab = "seance"; // seance | historique
+  var exoDraft = {}; // { exoName: {w, r} } in-memory draft values
+  var exoSearchVal = "";
+
   function getActive() { return loadJSON(ACTIVE_KEY, null); }
   function setActive(s) { saveJSON(ACTIVE_KEY, s); }
   function getHistory() { return loadJSON(HISTORY_KEY, []); }
@@ -1268,80 +1219,132 @@
   }
 
   /* ================= PLANNING MODULE ================= */
-  var planningSubTab = "paris"; // paris | live | semaine | logique
+  var planningSubTab = "plan"; // plan | live | semaine | logique
 
   var PRIORITIES = [
-    { rank: "1", label: "Force — Squat prioritaire", color: "var(--accent)", note: "Squat en progression réelle · Deadlift & jambes en maintenance" },
-    { rank: "2", label: "Upper — Bench & Landmine", color: "var(--accent)", note: "2×/sem, vrai volume — peu d\'interférence avec course/Hyrox" },
-    { rank: "3", label: "Athlé club", color: "var(--accent)", note: "Fractionné court mar/mer (choix) + long samedi matin" },
-    { rank: "4", label: "Hyrox club", color: "var(--accent)", note: "1×/sem — SkiErg/sled/rameur/wall balls réels" },
-    { rank: "5", label: "Boxe anglaise (ponctuelle)", color: "var(--accent)", note: "Apollo Boulogne — jamais de MMA/grappling" }
+    { rank: "1", label: "Samedi — athlé long au sous-seuil", color: "var(--accent)", note: "La séance qui fait le plus progresser ta course" },
+    { rank: "2", label: "Dimanche — sortie longue facile", color: "var(--accent)", note: "Volume aérobie + descentes au parc (prépa Spartan)" },
+    { rank: "3", label: "Mardi — Hyrox club", color: "var(--accent)", note: "Charges Pro, relais — passe n°1 à partir de fin février" },
+    { rank: "4", label: "Lundi — Force A", color: "var(--accent)", note: "Seule séance jambes lourde, RPE 7" },
+    { rank: "5", label: "Mercredi — athlé court", color: "var(--accent)", note: "VO2, finir avec 1-2 reps de réserve" },
+    { rank: "6", label: "Jeudi · Boxe · Vélo", color: "var(--muted)", note: "Sautent en premier si la semaine déraille" }
   ];
 
-  var TAG_LABELS = { force: "FORCE", course: "ATHLÉ CLUB", hyrox: "HYROX CLUB", boxe: "BOXE ANGLAISE", repos: "REPOS" };
+  var TAG_LABELS = { force: "FORCE", course: "COURSE", hyrox: "HYROX CLUB", boxe: "BOXE ANGLAISE", repos: "REPOS" };
 
   var RACES = [
-    { name: "Hyrox Hambourg (duo mixte)", iso: "2026-10-28", date: "28 octobre 2026", note: "Fait en 1h13 — crampes dès le 2e km, bilan en cours", color: "var(--accent)" },
-    { name: "Hyrox Solo Paris", iso: "2026-12-12", date: "12 décembre 2026", note: "Objectif principal de la fenêtre", color: "var(--accent-deep)" }
+    { name: "Hyrox Pro Doubles", iso: "2027-04-10", date: "Grand Palais · sam. 10 avril 2027", note: "Objectif A — ~1h00 (réf. 1h05 en avril 2026)", color: "var(--accent)" },
+    { name: "Spartan Beast", iso: "2027-05-08", date: "Carcassonne · sam. 8 mai 2027", note: "Objectif B — finir propre, 21 km / 30 obstacles", color: "var(--accent-deep)" }
   ];
 
   var WEEK = [
-    { day: "LUNDI", sub: "Force A — Squat + Upper", tags: ["force"], slots: [
-      { tag: "force", label: "SÉANCE", title: "Force A", startTemplate: "forceA", items: [
-        { t: "Squat 4-5×4-5 — lourd, seule progression réelle jambes" },
-        { t: "Bench Press 4×6" },
-        { t: "Landmine Press 3×8-10/côté" },
-        { t: "Rowing barre 4×8" },
+    { day: "LUNDI", sub: "Force A — jambes + tirage", tags: ["force"], slots: [
+      { tag: "force", label: "SÉANCE", title: "Force A — tout à RPE 7", startTemplate: "forceA", items: [
+        { t: "Squat 3×4-5 (RPE 7, jamais à l'échec)" },
+        { t: "Trap bar deadlift ou RDL 3×5" },
+        { t: "Split squat bulgare 2×6/jambe" },
+        { t: "Nordic hamstring 2×4 (excentrique)" },
+        { t: "Tractions lestées 4×4-5" },
+        { t: "Bench Press 3×5" },
+        { t: "GTG : pompes seulement", note: true }
+      ]}
+    ]},
+    { day: "MARDI", sub: "Hyrox club — course + stations Pro", tags: ["hyrox"], slots: [
+      { tag: "hyrox", label: "SOIR", title: "Hyrox club, 7-8/10", items: [
+        { t: "Course + stations aux charges Pro (sled 202/153 kg, lunges 30 kg, WB 9 kg)" },
+        { t: "Relais avec ton partenaire dès que possible" },
+        { t: "Jambes trop lourdes après lundi : enlève 1 série de squat la semaine suivante", note: true }
+      ]}
+    ]},
+    { day: "MERCREDI", sub: "Athlé club — fractionné court", tags: ["course"], slots: [
+      { tag: "course", label: "SOIR", title: "VO2 contrôlé", items: [
+        { t: "Ex. 10×400 m ou 6×800 m à allure 5 km, pas plus vite" },
+        { t: "Finir en pouvant faire 1-2 répétitions de plus" }
+      ]}
+    ]},
+    { day: "JEUDI", sub: "Footing facile + Force B haut du corps", tags: ["course","force"], slots: [
+      { tag: "course", label: "FOOTING", title: "40-50 min facile", items: [ { t: "Allure conversation" } ]},
+      { tag: "force", label: "SÉANCE", title: "Force B — haut du corps", startTemplate: "forceB", items: [
+        { t: "Bench Press 4×4-6 (RPE 8)" },
+        { t: "Landmine Press 3×6-8/bras" },
+        { t: "Rowing poitrine appuyée 3×8-10" },
         { t: "Tractions lestées 3×5" },
-        { t: "Ab wheel 3×10" }
+        { t: "Farmer Carry 2×32 kg, 4×40 m" },
+        { t: "Mollets + tibial raises, Pallof press" }
       ]}
     ]},
-    { day: "MARDI", sub: "Athlé club OU Hyrox club (au choix avec mercredi)", tags: ["course","hyrox"], slots: [
-      { tag: "course", label: "SOIR", title: "Athlé club — fractionné court (si choisi)", items: [ { t: "Séance piste coachée" } ]},
-      { tag: "hyrox", label: "ALT.", title: "Sinon : Cours Hyrox club", items: [ { t: "SkiErg, sled, rameur, wall balls réels" } ]}
+    { day: "VENDREDI", sub: "Boxe technique ou repos complet", tags: ["boxe","repos"], slots: [
+      { tag: "boxe", label: "OPTION", title: "Boxe anglaise technique", items: [ { t: "Shadow, pattes d'ours, technique — pas de sparring dur" } ]},
+      { tag: "repos", label: "SI USÉ", title: "Repos complet", items: [ { t: "Sommeil court, jambes lourdes, motivation en baisse : repos", note: true } ]}
     ]},
-    { day: "MERCREDI", sub: "L\'inverse du mardi", tags: ["course","hyrox"], slots: [
-      { tag: "course", label: "SOIR", title: "Athlé club — fractionné court (si choisi)", items: [ { t: "Séance piste coachée" } ]},
-      { tag: "hyrox", label: "ALT.", title: "Sinon : Cours Hyrox club", items: [ { t: "Calibrage technique irremplaçable sur le vrai matériel" } ]}
-    ]},
-    { day: "JEUDI", sub: "Force B — Deadlift + Upper", tags: ["force"], slots: [
-      { tag: "force", label: "SÉANCE", title: "Force B", startTemplate: "forceB", items: [
-        { t: "Deadlift 4×3 @ 80-85% — maintenance, pas de PR forcé" },
-        { t: "Front Squat 3×6 — 2e touche jambes, léger" },
-        { t: "Bench Press 3×5, un peu plus lourd qu\'au lundi" },
-        { t: "Landmine Press 3×8/côté" },
-        { t: "Dips 3×8" },
-        { t: "Ab wheel 3×10" }
+    { day: "SAMEDI", sub: "Athlé club — long au sous-seuil", tags: ["course"], slots: [
+      { tag: "course", label: "MATIN", title: "Sous-seuil, une seule séance", items: [
+        { t: "Ex. 3×10 min ou 5×6 min à allure semi, récup 1 min" },
+        { t: "12-14 km au total" }
       ]}
     ]},
-    { day: "VENDREDI", sub: "Repos ou boxe ponctuelle", tags: ["boxe","repos"], slots: [
-      { tag: "boxe", label: "SI ENVIE", title: "Boxe anglaise — Apollo (ponctuel)", items: [ { t: "Boxe anglaise uniquement — jamais de MMA/grappling", note: true } ]},
-      { tag: "repos", label: "SINON", title: "Repos", items: [] }
-    ]},
-    { day: "SAMEDI", sub: "Athlé club — fractionné long", tags: ["course"], slots: [
-      { tag: "course", label: "MATIN", title: "Athlé club — fractionné long piste", items: [ { t: "Séance longue coachée" } ]}
-    ]},
-    { day: "DIMANCHE", sub: "Repos complet", tags: ["repos"], slots: [
-      { tag: "repos", label: "OFF", title: "Repos total", items: [] }
+    { day: "DIMANCHE", sub: "Sortie longue facile — parc de Saint-Cloud", tags: ["course"], slots: [
+      { tag: "course", label: "MATIN", title: "75-110 min facile, vallonné", items: [
+        { t: "3-6 descentes contrôlées de 1-3 min" },
+        { t: "Jamais plus de 110 % de ta plus longue sortie des 30 derniers jours", note: true }
+      ]}
     ]}
   ];
 
+  var BLOCKS = [
+    { from: "2026-12-14", to: "2026-12-27", title: "Récupération + médecin du sport", km: "18-25 km", note: "Que du facile, pas de squat lourd la 1re semaine" },
+    { from: "2026-12-28", to: "2027-01-17", title: "Base et seuil", km: "28 → 35 km", note: "Mise en place de la semaine type" },
+    { from: "2027-01-18", to: "2027-01-24", title: "Décharge + tests", km: "24 km", note: "Test 5 km sam. 23 jan → recalcul des allures" },
+    { from: "2027-01-25", to: "2027-02-14", title: "Développement", km: "36 → 42 km", note: "Séance en duo 1 semaine sur 2" },
+    { from: "2027-02-15", to: "2027-02-21", title: "Décharge", km: "28 km", note: "Demi-simulation en duo sam. 20 fév" },
+    { from: "2027-02-22", to: "2027-03-14", title: "Spécifique Pro Doubles", km: "42 → 45 km", note: "Simulation complète en duo sam. 13 mars : fixer le partage des stations" },
+    { from: "2027-03-15", to: "2027-03-28", title: "Affûtage spécifique", km: "40 → 38 km", note: "Plus de jambes lourdes après le 26 mars" },
+    { from: "2027-03-29", to: "2027-04-10", title: "Affûtage final", km: "30 → 20 km", note: "Volume −40 à −60 %, intensité gardée · course sam. 10 avril" },
+    { from: "2027-04-11", to: "2027-04-17", title: "Récupération post-Hyrox", km: "15-20 km", note: "Vélo, marche, grip léger" },
+    { from: "2027-04-18", to: "2027-05-01", title: "Spécifique Spartan", km: "30-35 km", note: "Descentes, sortie 18 km D+, obstacles (corde, rig, lance), 30 burpees/sem" },
+    { from: "2027-05-02", to: "2027-05-08", title: "Affûtage Beast", km: "15-18 km", note: "Plus de descente lourde · Beast sam. 8 mai" }
+  ];
+
+  var ALTERNATIVES = [
+    { title: "A · Semaine chargée au boulot (4 créneaux)", items: [
+      "Sam sous-seuil · Dim sortie longue · Mar Hyrox club",
+      "Lun ou jeu : force compacte 45 min (squat 3×4, bench 3×5, tractions lestées 3×5)",
+      "Mercredi, footing du jeudi et boxe sautent" ]},
+    { title: "B · Lundi raté", items: [
+      "Force A le jeudi en version allégée : squat 2×4 RPE 7, sans Nordic ni bulgares, + haut du corps",
+      "~36 h avant samedi : pas plus lourd",
+      "Jeudi raté aussi : pas de jambes cette semaine, ça ne coûte rien" ]},
+    { title: "C · Jambes cuites ou tibia > 3/10", items: [
+      "Footing du jeudi et sortie longue → vélo Z2 à durée égale, 5 à 7 jours",
+      "Samedi seulement si tu cours sans douleur, sinon effort au seuil sur le vélo" ]}
+  ];
+
+  var PLAN_RULES = [
+    ["1", "Allure : runs 1-2 15-20 s/km plus lents que la cible, accélération seulement après le run 6."],
+    ["2", "Max 3 séances dures/sem (mar, mer, sam). Tout le reste facile ou force à RPE 7."],
+    ["3", "Aucune course officielle avant le 10 avril."],
+    ["4", "On ne rattrape jamais une séance perdue en la doublant le lendemain."],
+    ["5", "Pas de squat lourd, Nordic ni descentes dans les 7-10 jours avant une course."],
+    ["6", "En duo : ton partenaire prend la majorité du rameur et des burpees."]
+  ];
+
   var KEY_WEEKS = [
-    { label: "Semaine du 26-30 oct — Taper Hambourg", text: "Volume Force réduit de moitié, aucune nouvelle charge. Athlé/Hyrox club allégés en intensité." },
-    { label: "Semaine du 2-8 nov — Récupération post-course", text: "Tout en léger toute la semaine. Reprise normale la semaine suivante." },
-    { label: "Semaine du 7-12 déc — Taper Paris", text: "Séance clé Hyrox lundi 7, athlé court réduit mardi 8, puis repos et activation. Voir l\'onglet Paris." }
+    { label: "Sam. 23 janvier — Test 5 km", text: "Piste ou tapis à 1 %. Toutes les allures se recalculent dessus." },
+    { label: "Sam. 13 mars — Simulation complète en duo", text: "4 semaines avant. Vrai partage des stations, allure de départ bridée." },
+    { label: "Sam. 10 avril — Hyrox Pro Doubles", text: "Grand Palais, vague à confirmer (programme indicatif : soirée)." },
+    { label: "Sam. 8 mai — Spartan Beast", text: "Carcassonne. Vague Age Group conseillée (boucle de pénalité plutôt que 30 burpees)." }
   ];
 
   var PLAN_LOGIC = [
-    { icon: "🦵", title: "L\'interférence touche surtout les jambes", text: "Force et endurance interfèrent quand les mêmes groupes musculaires sont sollicités par les deux — jambes lourdes vs course, essentiellement. Le haut du corps ne partage presque pas cette compétition avec l\'athlé ou l\'Hyrox, donc il peut recevoir un vrai volume de développement sans risque." },
-    { icon: "🏋️", title: "2×/semaine, le point d\'équilibre", text: "À volume hebdomadaire égal, la fréquence seule n\'a pas d\'effet marqué sur les gains de force — mais 2×/semaine par lift capture un bénéfice réel et modeste par rapport à 1×, sans les rendements décroissants d\'une fréquence plus élevée." },
-    { icon: "🎯", title: "Squat seul en vraie progression", text: "Squat progresse chaque semaine — c\'est le lift le plus proche de l\'objectif. Deadlift reste lourd mais stabilisé (maintenance) pour ne pas cumuler avec la charge déjà imposée par l\'athlé et l\'Hyrox sur les jambes." },
-    { icon: "🔧", title: "Landmine plutôt que strict press", text: "Même schéma de poussée, préférence personnelle, et la trajectoire diagonale de la barre contourne le plafond bas du home gym." },
-    { icon: "🔄", title: "Un macrocycle Hyrox continu", text: "Hambourg et Paris sont le même sport — un seul bloc continu avec une semaine de récupération et de recalibrage entre les deux, plutôt qu\'un pivot brutal vers une autre discipline." },
-    { icon: "🥊", title: "Boxe anglaise uniquement", text: "Le MMA inclut du grappling et des mises au sol — charge en flexion/rotation sur le rachis, le mécanisme le plus à risque pour les hernies L4-L5/L5-S1. La boxe anglaise pure reste un risque bien plus faible." }
+    { icon: "🏃", title: "La course fait le chrono", text: "En Hyrox, la course pèse environ la moitié du temps total et c\'est la discipline la plus liée au classement. En duo, vous courez à l\'allure du plus lent : c\'est ta course qui fixe votre temps." },
+    { icon: "🦵", title: "Une séance jambes lourde suffit", text: "Une séance par semaine maintient la force si l\'intensité reste là (Spiering 2021). L\'interférence course/force touche surtout le bas du corps chez l\'homme (Huiberts 2024) : on la limite à un lundi à RPE 7." },
+    { icon: "⏱", title: "Le pacing contre les crampes", text: "Les facteurs de risque solides sont l\'antécédent de crampes et une allure plus rapide que prévu (Schwellnus 2011, méta-analyse 2026). Les électrolytes ne préviennent pas de façon fiable." },
+    { icon: "📈", title: "Volume progressif", text: "Une sortie qui dépasse de plus de 10 % la plus longue des 30 derniers jours augmente le risque de blessure (Frandsen 2025). D\'où la règle des 110 %." },
+    { icon: "🚲", title: "Le vélo, volume pas cher", text: "Il interfère moins avec la force que la course (Wilson 2012) : outil de récupération et de remplacement si le tibia proteste." },
+    { icon: "🥊", title: "Boxe anglaise uniquement", text: "Pas de MMA ni de travail au sol à cause des hernies L4-L5/L5-S1. Technique, gainage actif dans les rotations." }
   ];
 
-  var NUTRITION_NOTE = "Vigilance permanente, pas une case du planning : avec l\'upper qui remonte en volume, revoir l\'apport protéique et calorique en conséquence plutôt que d\'attendre un signal de régression.";
+  var NUTRITION_NOTE = "Protéines ~1,6 g/kg/j (≈ 130 g) en 4 prises. Pas d\'alcool les soirs de force ni dans les 72 h avant une course ou une simulation. Créatine 3-5 g/j : on continue.";
 
   /* ================= JOURNAL DE LA SEMAINE ================= */
   var SESSION_KEY = "session-log-v1";
@@ -1540,86 +1543,97 @@
     });
   }
 
-  /* ================= PLAN PARIS (jusqu'au 12 déc) ================= */
-  var PARIS_PLAN = [
-    { iso: "2026-12-03", day: "Jeu 3", title: "Footing facile", items: [
-      "35–45 min à l\'allure où tu peux parler",
-      "Pas de fractionné : courbatures du squat",
-      "Option : 20–30 min de vélo très facile le soir" ]},
-    { iso: "2026-12-04", day: "Ven 4", title: "Haut du corps léger", items: [
-      "30 min, sans jambes",
-      "Bench 3×5 · Landmine 2×8/côté · Rowing 3×8" ]},
-    { iso: "2026-12-05", day: "Sam 5", key: true, title: "Qualité — athlé club (long)", items: [
-      "4–5×1000 m à ton allure 10 km, récup 90 s",
-      "8/10 maximum, volume réduit de moitié",
-      "Tu finis avec de la réserve" ]},
-    { iso: "2026-12-06", day: "Dim 6", title: "Vélo facile", items: [
-      "45–60 min en zone 1-2, sans côtes" ]},
-    { iso: "2026-12-07", day: "Lun 7", key: true, title: "Hyrox club — séance clé", items: [
-      "3 × (1 km à allure de course + station à mi-distance)",
-      "SkiErg 500 m · Sled · 30 wall balls",
-      "7/10, 30 min maximum — teste ton gel",
-      "Un doute sur ta fraîcheur : 2 tours au lieu de 3" ]},
-    { iso: "2026-12-08", day: "Mar 8", title: "Athlé court — version réduite", items: [
-      "Échauffement complet avec le groupe",
-      "4×300 m vifs mais relâchés, récup 2 min, 7/10 maximum",
-      "Jambes lourdes : 20 min de footing facile + lignes droites" ]},
-    { iso: "2026-12-09", day: "Mer 9", title: "Repos", items: [
-      "Plus d\'alcool à partir d\'aujourd\'hui" ]},
-    { iso: "2026-12-10", day: "Jeu 10", title: "Footing d\'activation", items: [
-      "20–25 min facile + 4 lignes droites de 20 s",
-      "Nuit de sommeil prioritaire (8 h)" ]},
-    { iso: "2026-12-11", day: "Ven 11", title: "Shakeout + retrait dossard", items: [
-      "12–15 min facile + 3 accélérations de 20 s",
-      "Repas riche en glucides, rien de nouveau",
-      "Coucher tôt (8 h)" ]},
-    { iso: "2026-12-12", day: "Sam 12", race: true, title: "HYROX PARIS", items: [
-      "Petit-déjeuner riche en glucides 2 h 30 à 3 h avant ton départ",
-      "Gel 15 min avant, un 2e vers la 40e minute",
-      "Échauffement 15–20 min avec 3 accélérations",
-      "Km 1-2 : 4:50–5:00 · Km 3-6 : 4:40–4:45 · Km 7-8 : tout donner",
-      "SkiErg 6–7/10 · Wall balls en séries de 10–15",
-      "Crampe qui démarre : lève le pied 30 s, jus de cornichon, repars" ]}
-  ];
-  var PARIS_RULES = [
-    ["1", "Tu n\'ajoutes rien : ni double séance, ni deadlift, ni sauna."],
-    ["2", "8 h de sommeil par nuit — jeudi 10 et vendredi 11 avant tout."],
-    ["3", "Zéro alcool dès mercredi 9."],
-    ["4", "Rien de nouveau le jour J (aliment, chaussures, gel)."],
-    ["5", "Départ lent. 10–15 % sous ton allure de confiance sur les 2 premiers km et les 2 premières stations."]
+  /* ================= FÊTES (20 déc → 3 jan) ================= */
+  var HOLIDAY_END = "2027-01-03";
+  var HOLIDAY = [
+    { iso: "2026-12-20", day: "Dim 20", title: "Footing + EMOM pompes", items: [
+      "Footing facile 40 min + 4 lignes droites de 20 s",
+      "EMOM pompes 10 min, 15 par minute" ]},
+    { iso: "2026-12-21", day: "Lun 21", title: "Haut A — force", tpl: "hautA", items: [
+      "Tractions lestées avec le sac (8-15 kg) 5×4-5, RPE 8",
+      "Pompes lestées avec le sac, pieds surélevés 4×6-10",
+      "Dips entre chaises 3×8-12 · Face pull élastique 3×15",
+      "Jambes : squat bulgare 3×10/jambe · mollets 3×15" ]},
+    { iso: "2026-12-22", day: "Mar 22", title: "Footing long facile", items: [
+      "55-60 min — ta sortie la plus longue de la semaine" ]},
+    { iso: "2026-12-23", day: "Mer 23", title: "Haut B — masse", tpl: "hautB", items: [
+      "Pompes élastique à 1-2 reps de l\'échec, myo-reps sur la dernière série",
+      "Tractions prise serrée tempo (3 s descente) 3×(max − 2)",
+      "Pike push-ups 3×8-10 · Rowing élastique 3×15",
+      "Curl + triceps élastique 2×15" ]},
+    { iso: "2026-12-24", day: "Jeu 24", title: "Repos", items: [] },
+    { iso: "2026-12-25", day: "Ven 25", title: "Repos — Noël", items: [] },
+    { iso: "2026-12-26", day: "26 → 28", title: "Hôtel : 2-3 petites séances au choix", items: [
+      "Footing découverte 30-45 min facile (la meilleure option)",
+      "Circuit chambre 15 min, facile : 10 pompes · 10 bulgares/jambe sur le lit · 8 pike push-ups · 30 s gainage",
+      "Salle de l\'hôtel : 20-30 min tapis/vélo facile + 3 tours haltères" ]},
+    { iso: "2026-12-29", day: "Mar 29", title: "Haut A + jambes (barre)", tpl: "hautA", items: [
+      "Même séance que le 21, +1 rep par série si c\'était facile" ]},
+    { iso: "2026-12-30", day: "Mer 30", title: "Footing + lignes droites", items: [
+      "45 min facile + 6 lignes droites de 20 s" ]},
+    { iso: "2026-12-31", day: "Jeu 31", title: "Haut B (léger)", tpl: "hautB", items: [
+      "Même séance que le 23, une série de moins par exercice" ]},
+    { iso: "2027-01-01", day: "Ven 1", title: "Repos", items: [] },
+    { iso: "2027-01-02", day: "Sam 2", title: "Sous-seuil", items: [
+      "3×8 min à allure semi, récup 1 min — pas d\'alcool la veille" ]},
+    { iso: "2027-01-03", day: "Dim 3", title: "Sortie longue facile", items: [
+      "70-85 min, avec du dénivelé si possible" ]}
   ];
 
-  function renderParisPlan() {
-    var d = daysUntil("2026-12-12");
-    var html = '';
-    html += '<div class="card-flat" style="text-align:center;padding:16px;">';
-    html += '<div style="font-family:var(--font-display);font-size:30px;font-weight:800;color:var(--accent);">'+(d > 0 ? "J-"+d : (d === 0 ? "C\'est aujourd\'hui" : "Course passée"))+'</div>';
-    html += '<div style="font-size:12px;color:var(--muted);margin-top:2px;">Hyrox Solo Paris · samedi 12 décembre · objectif 1h14 (fourchette 1h12–1h18, estimation)</div>';
-    html += '</div>';
-    html += '<div class="section-label">Jour par jour</div>';
-    PARIS_PLAN.forEach(function(p) {
-      var dd = daysUntil(p.iso);
-      var cls = "pp-day" + (p.key ? " key" : "") + (p.race ? " race" : "") + (dd === 0 ? " today" : "") + (dd < 0 ? " past" : "");
-      html += '<div class="'+cls+'">';
+  function renderHolidayPlan() {
+    var tk = todayKey();
+    var html = '<div class="section-label">Fêtes — 20 déc → 3 jan</div>';
+    html += '<div class="plan-note" style="margin-top:0;margin-bottom:10px;">Matériel réduit. Bloc récupération jusqu\'au 27, puis début du bloc base (28-30 km/sem). Retour à la semaine type le 4 janvier, squat à RPE 6.</div>';
+    HOLIDAY.forEach(function(p, i) {
+      var next = HOLIDAY[i+1];
+      var end = next ? next.iso : "2027-01-04";
+      var cur = tk >= p.iso && tk < end;
+      var past = tk >= end;
+      html += '<div class="pp-day'+(cur ? ' today key' : '')+(past ? ' past' : '')+'">';
       html += '<div class="pp-head"><span class="pp-name">'+p.day+'</span><span class="pp-title">'+p.title+'</span>';
-      if (dd === 0) html += '<span class="pp-badge">AUJOURD\'HUI</span>';
+      if (cur) html += '<span class="pp-badge">AUJOURD\'HUI</span>';
       html += '</div>';
-      p.items.forEach(function(it) {
-        html += '<div class="slot-item"><span class="b">●</span><span>'+it+'</span></div>';
-      });
+      p.items.forEach(function(it) { html += '<div class="slot-item"><span class="b">●</span><span>'+it+'</span></div>'; });
+      if (p.tpl && !past) html += '<button class="btn-secondary" data-start-from-plan="'+p.tpl+'" style="margin-top:8px;width:100%;">Démarrer la séance →</button>';
       html += '</div>';
     });
-    html += '<div class="section-label">Règles non négociables</div>';
-    html += '<div class="card-flat">';
-    PARIS_RULES.forEach(function(r) { html += '<div class="pp-rule"><b>'+r[0]+'</b><span>'+r[1]+'</span></div>'; });
+    html += '<div class="plan-note">Coude ou avant-bras douloureux : moins de tractions, et rien en GTG.</div>';
+    return html;
+  }
+
+  /* ================= PLAN 2027 ================= */
+  function renderSeasonPlan() {
+    var html = '';
+    var tk = todayKey();
+    if (tk <= HOLIDAY_END) html += renderHolidayPlan();
+    html += '<div class="section-label">Blocs jusqu\'au 8 mai</div>';
+    BLOCKS.forEach(function(b) {
+      var cur = tk >= b.from && tk <= b.to;
+      var past = tk > b.to;
+      html += '<div class="pp-day'+(cur ? ' today key' : '')+(past ? ' past' : '')+'">';
+      html += '<div class="pp-head"><span class="pp-title">'+b.title+'</span>';
+      if (cur) html += '<span class="pp-badge">EN COURS</span>';
+      html += '</div>';
+      html += '<div class="slot-item"><span class="b">●</span><span>'+fmtDate(b.from)+' – '+fmtDate(b.to)+' · course '+b.km+'</span></div>';
+      html += '<div class="slot-item"><span class="b">●</span><span>'+b.note+'</span></div>';
+      html += '</div>';
+    });
+    html += '<div class="section-label">Si la semaine déraille</div>';
+    ALTERNATIVES.forEach(function(a) {
+      html += '<div class="card-flat"><div style="font-size:12.5px;font-weight:700;color:var(--frost2);margin-bottom:4px;">'+a.title+'</div>';
+      a.items.forEach(function(it) { html += '<div class="slot-item"><span class="b">●</span><span>'+it+'</span></div>'; });
+      html += '</div>';
+    });
+    html += '<div class="section-label">Règles</div><div class="card-flat">';
+    PLAN_RULES.forEach(function(r) { html += '<div class="pp-rule"><b>'+r[0]+'</b><span>'+r[1]+'</span></div>'; });
     html += '</div>';
-    html += '<div class="plan-note">Douleur à la jambe droite en courant : tu arrêtes la séance. Si les crampes reviennent à l\'entraînement, ralentis tout de suite.</div>';
+    html += '<div class="plan-note">Crampes : tout reste sous réserve de l\'avis du médecin du sport. Douleur tibiale > 3/10 : alternative C.</div>';
     return html;
   }
 
   function renderPlanning() {
     var html = '';
-    html += '<div class="page-header"><div class="eyebrow">Macrocycle Hyrox</div><h1>Planning</h1><div class="sub">Hambourg → Paris</div></div>';
+    html += '<div class="page-header"><div class="eyebrow">Saison 2027</div><h1>Planning</h1><div class="sub">Hyrox Pro Doubles → Spartan Beast</div></div>';
     html += '<div class="wrap">';
 
     html += '<div style="display:flex;gap:8px;margin-bottom:20px;">';
@@ -1635,14 +1649,14 @@
     html += '</div>';
 
     html += '<div class="segmented">';
-    html += '<button data-psub="paris" class="'+(planningSubTab==="paris"?"active":"")+'">Paris</button>';
+    html += '<button data-psub="plan" class="'+(planningSubTab==="plan"?"active":"")+'">Plan</button>';
     html += '<button data-psub="live" class="'+(planningSubTab==="live"?"active":"")+'">Ma semaine</button>';
     html += '<button data-psub="semaine" class="'+(planningSubTab==="semaine"?"active":"")+'">Type</button>';
     html += '<button data-psub="logique" class="'+(planningSubTab==="logique"?"active":"")+'">Logique</button>';
     html += '</div>';
 
-    if (planningSubTab === "paris") {
-      html += renderParisPlan();
+    if (planningSubTab === "plan") {
+      html += renderSeasonPlan();
     } else if (planningSubTab === "live") {
       html += renderWeekLive();
     } else if (planningSubTab === "semaine") {
@@ -1651,7 +1665,7 @@
         html += '<div class="prio-row"><div class="prio-rank" style="color:'+p.color+';">'+p.rank+'</div><div><div class="prio-label">'+p.label+'</div><div class="prio-note">'+p.note+'</div></div></div>';
       });
 
-      html += '<div class="section-label">Semaine type — répétée jusqu\'au 12 déc</div>';
+      html += '<div class="section-label">Semaine type — de fin décembre à mars</div>';
       WEEK.forEach(function(d, i) {
         html += '<div class="day-card" data-day-idx="'+i+'">';
         html += '<div class="day-head">';
@@ -1679,7 +1693,7 @@
         html += '</div>';
       });
 
-      html += '<div class="section-label">Semaines clés</div>';
+      html += '<div class="section-label">Dates clés</div>';
       KEY_WEEKS.forEach(function(k) {
         html += '<div class="card-flat"><div style="font-size:12px;font-weight:700;color:var(--frost2);margin-bottom:4px;">'+k.label+'</div><div style="font-size:12px;color:var(--muted);line-height:1.55;">'+k.text+'</div></div>';
       });
@@ -1721,307 +1735,8 @@
     });
   }
 
-  /* ================= TIMER / EMOM ================= */
-  var EMOM_KEY = "emom-settings-v1";
-  var EMOM_CD_MS = 10000;
-  var EMOM_DEFAULTS = { rounds: 10, roundSec: 60, cue: "", style: "mix", voice: false, sound: true };
-
-  var MOTIV_GOGGINS = [
-    "Stay hard. Personne ne le fera à ta place.",
-    "Ton cerveau te dit d'arrêter. Il ment : tu n'es qu'à 40 %.",
-    "Inconfortable ? Parfait. C'est là que ça commence.",
-    "Qui va porter les bateaux ? C'est toi.",
-    "Les excuses ne soulèvent rien. Bouge.",
-    "Tu as dit que tu le ferais. Fais-le.",
-    "Le mental lâche avant le corps. Ne lâche pas.",
-    "Souffre maintenant, sois fier ce soir.",
-    "Quand tu crois avoir fini, il t'en reste encore le double.",
-    "Pas de pitié pour la version fatiguée de toi."
-  ];
-  var MOTIV_EDDIE = [
-    "BEAST MODE ! Chaque rep est une bataille gagnée.",
-    "Tu veux être une légende ? Alors pousse encore.",
-    "Soulève comme si 500 kg t'attendaient.",
-    "La douleur est temporaire, la gloire reste.",
-    "Respire, serre, explose. Allez !",
-    "Tu es plus fort que ce que tu crois. Prouve-le.",
-    "Pas de demi-rep. Tout ou rien.",
-    "Les monstres ne s'arrêtent pas, ils passent la vitesse supérieure.",
-    "Ça brûle ? C'est que tu grandis.",
-    "Encore un tour et tu es un cran au-dessus."
-  ];
-
-  var emom = {
-    settings: Object.assign({}, EMOM_DEFAULTS, loadJSON(EMOM_KEY, {})),
-    phase: "idle", // idle | running | paused | done
-    elapsed: 0, startAt: 0, interval: null,
-    lastRound: -1, lastEvt: "", msg: "",
-    deck: { g: [], e: [] }, audio: null, wake: null
-  };
-
-  function emomSave() { saveJSON(EMOM_KEY, emom.settings); }
-  function fmtClock(sec) { sec = Math.max(0, Math.round(sec)); return pad(Math.floor(sec/60)) + ":" + pad(sec % 60); }
-  function fmtRoundSec(sec) { return sec < 60 ? sec + " s" : (sec % 60 === 0 ? (sec/60) + " min" : Math.floor(sec/60) + "′" + pad(sec%60)); }
-
-  function emomPos() {
-    var s = emom.settings;
-    var t = emom.elapsed + (emom.startAt ? Date.now() - emom.startAt : 0);
-    var rm = s.roundSec * 1000, total = s.rounds * rm;
-    if (t < EMOM_CD_MS) return { kind: "cd", left: Math.ceil((EMOM_CD_MS - t) / 1000) };
-    var r = t - EMOM_CD_MS;
-    if (r >= total) return { kind: "done" };
-    return {
-      kind: "run", round: Math.floor(r / rm), left: Math.ceil((rm - (r % rm)) / 1000),
-      frac: (r % rm) / rm, totalLeft: Math.ceil((total - r) / 1000), totalFrac: r / total
-    };
-  }
-
-  function emomCue(round) {
-    var parts = emom.settings.cue.split("|").map(function(x){ return x.trim(); }).filter(Boolean);
-    return parts.length ? parts[round % parts.length] : "";
-  }
-
-  function emomDraw(key, pool) {
-    if (!emom.deck[key].length) {
-      emom.deck[key] = pool.slice().sort(function(){ return Math.random() - 0.5; });
-    }
-    return emom.deck[key].pop();
-  }
-  function emomPickMsg(round) {
-    var st = emom.settings.style, n = emom.settings.rounds;
-    if (st === "off") return "";
-    if (n > 1 && round === n - 1) return "DERNIER TOUR. Vide le réservoir, zéro regret.";
-    if (n >= 4 && round === Math.floor(n / 2)) return "Mi-parcours. C'est maintenant que ça se joue.";
-    if (round === 0) return st === "eddie" ? "C'est parti. Montre qui est le patron." : "C'est parti. Stay hard.";
-    if (st === "goggins" || (st === "mix" && round % 2 === 1)) return emomDraw("g", MOTIV_GOGGINS);
-    return emomDraw("e", MOTIV_EDDIE);
-  }
-
-  function emomBeep(freq, dur) {
-    if (!emom.settings.sound || !emom.audio) return;
-    try {
-      var ctx = emom.audio, o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = "square"; o.frequency.value = freq; g.gain.value = 0.15;
-      o.connect(g); g.connect(ctx.destination);
-      o.start(); o.stop(ctx.currentTime + dur);
-    } catch (e) {}
-  }
-  function emomVibrate(p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
-  function emomSpeak(text) {
-    if (!emom.settings.voice || !window.speechSynthesis || !text) return;
-    try {
-      window.speechSynthesis.cancel();
-      var u = new SpeechSynthesisUtterance(text);
-      u.lang = "fr-FR"; u.rate = 1.05; u.pitch = 0.8;
-      window.speechSynthesis.speak(u);
-    } catch (e) {}
-  }
-  function emomWake(on) {
-    try {
-      if (on && navigator.wakeLock) {
-        navigator.wakeLock.request("screen").then(function(l){ emom.wake = l; }).catch(function(){});
-      } else if (!on && emom.wake) { emom.wake.release(); emom.wake = null; }
-    } catch (e) {}
-  }
-  document.addEventListener("visibilitychange", function() {
-    if (!document.hidden && emom.phase === "running") { emomWake(true); emomTick(); }
-  });
-
-  function emomUpdateDom(p) {
-    var $ = function(id){ return document.getElementById(id); };
-    if (!$("emClock")) return;
-    var s = emom.settings;
-    if (p.kind === "cd") {
-      $("emLabel").textContent = "Départ dans";
-      $("emClock").textContent = p.left;
-      $("emClock").className = "tm-clock cd";
-      $("emBar").style.width = "0%"; $("emTotalBar").style.width = "0%";
-      $("emMeta").textContent = s.rounds + " tours × " + fmtRoundSec(s.roundSec);
-      $("emCue").textContent = emomCue(0);
-      $("emMsg").textContent = "";
-    } else if (p.kind === "run") {
-      $("emLabel").textContent = "Tour " + (p.round + 1) + " / " + s.rounds;
-      $("emClock").textContent = fmtClock(p.left);
-      $("emClock").className = "tm-clock" + (p.left <= 3 ? " warn" : "");
-      $("emBar").style.width = (p.frac * 100).toFixed(1) + "%";
-      $("emTotalBar").style.width = (p.totalFrac * 100).toFixed(1) + "%";
-      $("emMeta").textContent = "Reste " + fmtClock(p.totalLeft) + " au total";
-      $("emCue").textContent = emomCue(p.round);
-      $("emMsg").textContent = emom.msg;
-    }
-  }
-
-  function emomTick() {
-    var p = emomPos();
-    if (p.kind === "done") { emomFinish(); return; }
-    if (p.kind === "cd") {
-      var k = "cd" + p.left;
-      if (k !== emom.lastEvt) { emom.lastEvt = k; if (p.left <= 3) emomBeep(660, 0.12); }
-    } else {
-      if (p.round !== emom.lastRound) {
-        emom.lastRound = p.round;
-        emom.msg = emomPickMsg(p.round);
-        emomBeep(1000, 0.45); emomVibrate([200, 80, 200]);
-        emomSpeak((p.round + 1 === emom.settings.rounds ? "" : "Tour " + (p.round + 1) + ". ") + emom.msg);
-        emom.lastEvt = "r" + p.round;
-      } else {
-        var k2 = "s" + p.round + "-" + p.left;
-        if (p.left <= 3 && k2 !== emom.lastEvt) { emom.lastEvt = k2; emomBeep(660, 0.12); }
-      }
-    }
-    emomUpdateDom(p);
-  }
-
-  function emomRun() {
-    clearInterval(emom.interval);
-    emom.interval = setInterval(emomTick, 200);
-    emomTick();
-  }
-  function emomStart() {
-    var AC = window.AudioContext || window.webkitAudioContext;
-    try {
-      if (AC && !emom.audio) emom.audio = new AC();
-      if (emom.audio && emom.audio.state === "suspended") emom.audio.resume();
-    } catch (e) {}
-    emom.phase = "running"; emom.elapsed = 0; emom.startAt = Date.now();
-    emom.lastRound = -1; emom.lastEvt = ""; emom.msg = "";
-    emomWake(true);
-    renderTimer();
-    emomRun();
-  }
-  function emomPause() {
-    emom.elapsed += Date.now() - emom.startAt; emom.startAt = 0;
-    emom.phase = "paused"; clearInterval(emom.interval);
-    try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
-    renderTimer();
-  }
-  function emomResume() {
-    emom.startAt = Date.now(); emom.phase = "running";
-    renderTimer(); emomRun();
-  }
-  function emomStop() {
-    clearInterval(emom.interval); emom.phase = "idle"; emom.elapsed = 0; emom.startAt = 0;
-    try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
-    emomWake(false); renderTimer();
-  }
-  function emomFinish() {
-    clearInterval(emom.interval); emom.phase = "done"; emom.startAt = 0;
-    emomBeep(880, 0.2); setTimeout(function(){ emomBeep(880, 0.2); }, 300); setTimeout(function(){ emomBeep(1200, 0.6); }, 600);
-    emomVibrate([300, 100, 300, 100, 600]);
-    emomSpeak("Terminé. Tu l'as fait.");
-    emomWake(false); renderTimer();
-  }
-
-  function renderTimer() {
-    var s = emom.settings, html = "";
-    html += '<div class="page-header"><div class="eyebrow">Intervalles</div><h1>Timer</h1><div class="sub">EMOM · Every Minute On the Minute</div></div>';
-    html += '<div class="wrap">';
-
-    if (emom.phase === "idle") {
-      html += '<div class="card">';
-      html += '<div class="tm-row"><div><div class="tm-lbl">Nombre de tours</div><div class="tm-sub">12 tours à 60 s = 12 minutes</div></div>';
-      html += '<div class="tm-stepper"><button data-tm="rounds" data-d="-1">–</button><div class="tm-val">'+s.rounds+'</div><button data-tm="rounds" data-d="1">+</button></div></div>';
-      html += '<div class="tm-presets">';
-      [8,10,12,15,20,30].forEach(function(n){ html += '<button class="tm-chip'+(s.rounds===n?' active':'')+'" data-tm-set="rounds" data-v="'+n+'">'+n+'</button>'; });
-      html += '</div>';
-      html += '<div class="tm-row"><div><div class="tm-lbl">Durée d\'un tour</div><div class="tm-sub">60 s = EMOM, 120 s = E2MOM</div></div>';
-      html += '<div class="tm-stepper"><button data-tm="roundSec" data-d="-5">–</button><div class="tm-val">'+fmtRoundSec(s.roundSec)+'</div><button data-tm="roundSec" data-d="5">+</button></div></div>';
-      html += '<div class="tm-presets">';
-      [30,45,60,90,120,180].forEach(function(n){ html += '<button class="tm-chip'+(s.roundSec===n?' active':'')+'" data-tm-set="roundSec" data-v="'+n+'">'+fmtRoundSec(n)+'</button>'; });
-      html += '</div>';
-      html += '<div class="tm-total">Durée totale : <b>'+fmtClock(s.rounds*s.roundSec)+'</b></div>';
-      html += '<div class="section-label" style="margin-top:6px;">Consigne par tour</div>';
-      html += '<input type="text" class="tm-input" id="tmCue" value="'+escHtml(s.cue)+'" placeholder="12 wall balls | 10 cal SkiErg" maxlength="120">';
-      html += '<div class="section-help" style="margin:8px 0 0;">Sépare deux consignes avec | pour les alterner un tour sur deux.</div>';
-      html += '</div>';
-
-      html += '<div class="section-label">Motivation</div>';
-      html += '<div class="segmented">';
-      [["goggins","Goggins"],["eddie","Eddie"],["mix","Mix"],["off","Off"]].forEach(function(o){
-        html += '<button data-tm-style="'+o[0]+'" class="'+(s.style===o[0]?'active':'')+'">'+o[1]+'</button>';
-      });
-      html += '</div>';
-      html += '<div class="tm-toggles">';
-      html += '<button class="tm-toggle'+(s.sound?' on':'')+'" data-tm-toggle="sound">🔔 Bips '+(s.sound?'activés':'coupés')+'</button>';
-      html += '<button class="tm-toggle'+(s.voice?' on':'')+'" data-tm-toggle="voice">🗣️ Voix '+(s.voice?'activée':'coupée')+'</button>';
-      html += '</div>';
-      html += '<button class="btn-primary" id="tmStart">▶ Démarrer (départ dans 10 s)</button>';
-      html += '<div class="footer-note">Garde l\'écran allumé pendant la séance : un téléphone verrouillé met les bips en pause.</div>';
-    } else if (emom.phase === "done") {
-      html += '<div class="card ring-card"><div style="font-size:42px;margin-bottom:6px;">🔥</div>';
-      html += '<div class="passes-count" style="font-size:28px;">Terminé</div>';
-      html += '<div style="font-size:13px;color:var(--muted);margin-top:6px;">'+s.rounds+' tours × '+fmtRoundSec(s.roundSec)+' · '+fmtClock(s.rounds*s.roundSec)+'</div>';
-      if (s.cue) html += '<div style="font-size:13px;color:var(--text-dim);margin-top:6px;">'+escHtml(s.cue)+'</div>';
-      html += '</div>';
-      html += '<div class="jr-field"><label>Ressenti (1-10, facultatif)</label><input type="text" inputmode="numeric" id="tmRpe" placeholder="8"></div>';
-      html += '<div class="tm-btns"><button class="btn-secondary" id="tmClose">Fermer</button><button class="btn-primary" id="tmSave">Enregistrer dans Ma semaine</button></div>';
-    } else {
-      html += '<div class="tm-run">';
-      html += '<div class="tm-label" id="emLabel"></div>';
-      html += '<div class="tm-clock" id="emClock"></div>';
-      html += '<div class="tm-bar"><div id="emBar" style="width:0%"></div></div>';
-      html += '<div class="tm-bar thin"><div id="emTotalBar" style="width:0%"></div></div>';
-      html += '<div class="tm-meta"><span id="emMeta"></span><span>'+(emom.phase === "paused" ? "⏸ EN PAUSE" : "")+'</span></div>';
-      html += '<div class="tm-cue" id="emCue"></div>';
-      html += '<div class="tm-msg" id="emMsg"></div>';
-      html += '<div class="tm-btns">';
-      html += emom.phase === "paused"
-        ? '<button class="btn-primary" id="tmResume">▶ Reprendre</button>'
-        : '<button class="btn-primary" id="tmPause">⏸ Pause</button>';
-      html += '<button class="btn-secondary" id="tmStop">■ Stop</button></div>';
-      html += '</div>';
-    }
-    html += '</div>';
-    document.getElementById("timerPanel").innerHTML = html;
-    bindTimerEvents();
-    if (emom.phase === "running" || emom.phase === "paused") emomUpdateDom(emomPos());
-  }
-
-  function bindTimerEvents() {
-    var s = emom.settings;
-    var clamp = function(v, lo, hi){ return Math.max(lo, Math.min(hi, v)); };
-    document.querySelectorAll("[data-tm]").forEach(function(b) {
-      b.onclick = function() {
-        var f = b.getAttribute("data-tm"), d = Number(b.getAttribute("data-d"));
-        s[f] = f === "rounds" ? clamp(s[f] + d, 1, 99) : clamp(s[f] + d, 10, 600);
-        emomSave(); renderTimer();
-      };
-    });
-    document.querySelectorAll("[data-tm-set]").forEach(function(b) {
-      b.onclick = function() { s[b.getAttribute("data-tm-set")] = Number(b.getAttribute("data-v")); emomSave(); renderTimer(); };
-    });
-    document.querySelectorAll("[data-tm-style]").forEach(function(b) {
-      b.onclick = function() { s.style = b.getAttribute("data-tm-style"); emomSave(); renderTimer(); };
-    });
-    document.querySelectorAll("[data-tm-toggle]").forEach(function(b) {
-      b.onclick = function() { var k = b.getAttribute("data-tm-toggle"); s[k] = !s[k]; emomSave(); renderTimer(); };
-    });
-    var cue = document.getElementById("tmCue");
-    if (cue) cue.oninput = function() { s.cue = cue.value; emomSave(); };
-    var on = function(id, fn) { var el = document.getElementById(id); if (el) el.onclick = fn; };
-    on("tmStart", emomStart);
-    on("tmPause", emomPause);
-    on("tmResume", emomResume);
-    on("tmStop", function() { if (confirm("Arrêter l'EMOM en cours ?")) emomStop(); });
-    on("tmClose", emomStop);
-    on("tmSave", function() {
-      var rpe = Math.round(parseNum(document.getElementById("tmRpe").value));
-      var list = getSessions();
-      list.push({
-        id: "s" + Date.now(), date: todayKey(), type: "emom", km: 0, dplus: 0,
-        dur: Math.round(s.rounds * s.roundSec / 60), rpe: rpe >= 1 && rpe <= 10 ? rpe : 0, forDay: null,
-        note: "EMOM " + s.rounds + "×" + fmtRoundSec(s.roundSec) + (s.cue ? " — " + s.cue : "")
-      });
-      saveJSON(SESSION_KEY, list);
-      emomStop();
-      weekOffset = 0;
-      planningSubTab = "live"; switchTab("planning");
-    });
-  }
-
   /* ================= INIT ================= */
   renderGtg();
-  setInterval(function(){ if (activeTab==="gtg") renderGtg(); }, 30000);
 
 })();
 </script>
