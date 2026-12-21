@@ -1543,69 +1543,10 @@
     });
   }
 
-  /* ================= FÊTES (20 déc → 3 jan) ================= */
-  var HOLIDAY_END = "2027-01-03";
-  var HOLIDAY = [
-    { iso: "2026-12-20", day: "Dim 20", title: "Footing + EMOM pompes", items: [
-      "Footing facile 40 min + 4 lignes droites de 20 s",
-      "EMOM pompes 10 min, 15 par minute" ]},
-    { iso: "2026-12-21", day: "Lun 21", title: "Haut A — force", tpl: "hautA", items: [
-      "Tractions lestées avec le sac (8-15 kg) 5×4-5, RPE 8",
-      "Pompes lestées avec le sac, pieds surélevés 4×6-10",
-      "Dips entre chaises 3×8-12 · Face pull élastique 3×15",
-      "Jambes : squat bulgare 3×10/jambe · mollets 3×15" ]},
-    { iso: "2026-12-22", day: "Mar 22", title: "Footing long facile", items: [
-      "55-60 min — ta sortie la plus longue de la semaine" ]},
-    { iso: "2026-12-23", day: "Mer 23", title: "Haut B — masse", tpl: "hautB", items: [
-      "Pompes élastique à 1-2 reps de l\'échec, myo-reps sur la dernière série",
-      "Tractions prise serrée tempo (3 s descente) 3×(max − 2)",
-      "Pike push-ups 3×8-10 · Rowing élastique 3×15",
-      "Curl + triceps élastique 2×15" ]},
-    { iso: "2026-12-24", day: "Jeu 24", title: "Repos", items: [] },
-    { iso: "2026-12-25", day: "Ven 25", title: "Repos — Noël", items: [] },
-    { iso: "2026-12-26", day: "26 → 28", title: "Hôtel : 2-3 petites séances au choix", items: [
-      "Footing découverte 30-45 min facile (la meilleure option)",
-      "Circuit chambre 15 min, facile : 10 pompes · 10 bulgares/jambe sur le lit · 8 pike push-ups · 30 s gainage",
-      "Salle de l\'hôtel : 20-30 min tapis/vélo facile + 3 tours haltères" ]},
-    { iso: "2026-12-29", day: "Mar 29", title: "Haut A + jambes (barre)", tpl: "hautA", items: [
-      "Même séance que le 21, +1 rep par série si c\'était facile" ]},
-    { iso: "2026-12-30", day: "Mer 30", title: "Footing + lignes droites", items: [
-      "45 min facile + 6 lignes droites de 20 s" ]},
-    { iso: "2026-12-31", day: "Jeu 31", title: "Haut B (léger)", tpl: "hautB", items: [
-      "Même séance que le 23, une série de moins par exercice" ]},
-    { iso: "2027-01-01", day: "Ven 1", title: "Repos", items: [] },
-    { iso: "2027-01-02", day: "Sam 2", title: "Sous-seuil", items: [
-      "3×8 min à allure semi, récup 1 min — pas d\'alcool la veille" ]},
-    { iso: "2027-01-03", day: "Dim 3", title: "Sortie longue facile", items: [
-      "70-85 min, avec du dénivelé si possible" ]}
-  ];
-
-  function renderHolidayPlan() {
-    var tk = todayKey();
-    var html = '<div class="section-label">Fêtes — 20 déc → 3 jan</div>';
-    html += '<div class="plan-note" style="margin-top:0;margin-bottom:10px;">Matériel réduit. Bloc récupération jusqu\'au 27, puis début du bloc base (28-30 km/sem). Retour à la semaine type le 4 janvier, squat à RPE 6.</div>';
-    HOLIDAY.forEach(function(p, i) {
-      var next = HOLIDAY[i+1];
-      var end = next ? next.iso : "2027-01-04";
-      var cur = tk >= p.iso && tk < end;
-      var past = tk >= end;
-      html += '<div class="pp-day'+(cur ? ' today key' : '')+(past ? ' past' : '')+'">';
-      html += '<div class="pp-head"><span class="pp-name">'+p.day+'</span><span class="pp-title">'+p.title+'</span>';
-      if (cur) html += '<span class="pp-badge">AUJOURD\'HUI</span>';
-      html += '</div>';
-      p.items.forEach(function(it) { html += '<div class="slot-item"><span class="b">●</span><span>'+it+'</span></div>'; });
-      if (p.tpl && !past) html += '<button class="btn-secondary" data-start-from-plan="'+p.tpl+'" style="margin-top:8px;width:100%;">Démarrer la séance →</button>';
-      html += '</div>';
-    });
-    html += '<div class="plan-note">Coude ou avant-bras douloureux : moins de tractions, et rien en GTG.</div>';
-    return html;
-  }
-
   /* ================= PLAN 2027 ================= */
   function renderSeasonPlan() {
     var html = '';
     var tk = todayKey();
-    if (tk <= HOLIDAY_END) html += renderHolidayPlan();
     html += '<div class="section-label">Blocs jusqu\'au 8 mai</div>';
     BLOCKS.forEach(function(b) {
       var cur = tk >= b.from && tk <= b.to;
